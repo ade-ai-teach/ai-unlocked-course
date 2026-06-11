@@ -1,0 +1,1835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Unlocked — Full Self-Paced Course</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Fraunces:ital,wght@0,700;0,900;1,700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f0f6f4;--surface:#ffffff;--card:#ffffff;--card2:#e8f5f1;--border:#c8ddd8;
+  --ink:#1a2e28;--ink2:#3d5a52;--muted:#6b8c84;
+  --teal:#0a8f7e;--teal-lt:#d0f0eb;--teal-mid:#7dddd3;
+  --sky:#2563eb;--sky-lt:#dbeafe;
+  --violet:#6d28d9;--violet-lt:#ede9fe;
+  --rose:#e11d48;--rose-lt:#ffe4e6;
+  --amber:#b45309;--amber-lt:#fef3c7;
+  --lime:#15803d;--lime-lt:#dcfce7;
+  --font-head:"Fraunces",serif;--font-body:"Plus Jakarta Sans",sans-serif;--font-mono:"JetBrains Mono",monospace;
+  --radius:14px;--shadow:0 2px 16px rgba(26,46,40,0.08);--shadow-lg:0 8px 40px rgba(26,46,40,0.13);
+}
+*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--ink);font-family:var(--font-body);line-height:1.65;font-size:16px;}
+#prog{position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--teal),var(--sky),var(--violet));width:0%;z-index:300;transition:width .15s;}
+nav{position:sticky;top:0;z-index:200;background:rgba(240,246,244,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--border);padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:58px;}
+.nav-logo{font-family:var(--font-head);font-size:1.15rem;font-weight:900;color:var(--teal);letter-spacing:-.01em;}
+.nav-right{display:flex;align-items:center;gap:12px;}
+.nav-progress-text{font-size:.75rem;color:var(--muted);font-family:var(--font-mono);}
+#menu-btn{background:var(--teal);color:#fff;border:none;border-radius:8px;padding:6px 14px;font-size:.82rem;font-weight:700;cursor:pointer;font-family:var(--font-body);}
+#sidebar{position:fixed;top:58px;left:0;bottom:0;width:280px;background:var(--surface);border-right:1px solid var(--border);overflow-y:auto;z-index:150;transform:translateX(-100%);transition:transform .3s;padding:16px 0 40px;}
+#sidebar.open{transform:translateX(0);}
+.sb-heading{font-size:.7rem;font-weight:700;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;padding:16px 20px 6px;}
+.sb-item{display:flex;align-items:center;gap:10px;padding:9px 20px;cursor:pointer;font-size:.88rem;color:var(--ink2);transition:background .15s,color .15s;border-left:3px solid transparent;}
+.sb-item:hover{background:var(--teal-lt);color:var(--teal);}
+.sb-item.active{background:var(--teal-lt);color:var(--teal);border-left-color:var(--teal);font-weight:600;}
+.sb-icon{font-size:1rem;width:22px;text-align:center;flex-shrink:0;}
+.sb-check{margin-left:auto;font-size:.75rem;color:var(--lime);}
+#main{transition:margin-left .3s;min-height:100vh;}
+#main.shifted{margin-left:280px;}
+.hero{background:linear-gradient(135deg,#0a8f7e 0%,#2563eb 55%,#6d28d9 100%);color:#fff;padding:80px 24px 100px;text-align:center;position:relative;overflow:hidden;}
+.hero::after{content:"";position:absolute;bottom:-2px;left:0;right:0;height:60px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%);}
+.hero-badge{display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.35);border-radius:999px;font-size:.78rem;font-weight:600;padding:5px 16px;margin-bottom:24px;letter-spacing:.04em;}
+.hero h1{font-family:var(--font-head);font-size:clamp(2.6rem,7vw,5rem);font-weight:900;line-height:1.0;margin-bottom:20px;letter-spacing:-.02em;}
+.hero p{font-size:clamp(1rem,2.5vw,1.2rem);opacity:.9;max-width:580px;margin:0 auto 40px;line-height:1.7;}
+.hero-stats{display:flex;justify-content:center;gap:32px;flex-wrap:wrap;margin-bottom:40px;}
+.h-stat{text-align:center;}
+.h-stat-n{font-family:var(--font-head);font-size:2rem;font-weight:900;}
+.h-stat-l{font-size:.75rem;opacity:.8;letter-spacing:.06em;text-transform:uppercase;}
+.btn-start{display:inline-flex;align-items:center;gap:8px;background:#fff;color:var(--teal);font-weight:700;font-size:1rem;padding:13px 30px;border-radius:999px;border:none;cursor:pointer;box-shadow:0 4px 20px rgba(0,0,0,.15);transition:transform .2s,box-shadow .2s;font-family:var(--font-body);text-decoration:none;}
+.btn-start:hover{transform:translateY(-2px);box-shadow:0 8px 30px rgba(0,0,0,.2);}
+.course-wrap{max-width:860px;margin:0 auto;padding:40px 24px 80px;}
+.module-header{background:var(--surface);border-radius:var(--radius);border:1px solid var(--border);padding:36px;margin-bottom:28px;box-shadow:var(--shadow);}
+.module-tag{display:inline-flex;align-items:center;gap:6px;background:var(--teal-lt);color:var(--teal);font-size:.75rem;font-weight:700;padding:4px 12px;border-radius:999px;margin-bottom:14px;letter-spacing:.05em;text-transform:uppercase;}
+.module-header h2{font-family:var(--font-head);font-size:clamp(1.8rem,4vw,2.6rem);font-weight:900;line-height:1.1;margin-bottom:12px;color:var(--ink);}
+.module-header p{color:var(--ink2);font-size:1.05rem;line-height:1.75;margin-bottom:20px;}
+.module-outcomes{background:var(--teal-lt);border-radius:10px;padding:18px 22px;}
+.module-outcomes h4{font-size:.78rem;font-weight:700;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px;}
+.module-outcomes ul{list-style:none;display:flex;flex-direction:column;gap:6px;}
+.module-outcomes li{font-size:.9rem;color:var(--ink2);padding-left:20px;position:relative;}
+.module-outcomes li::before{content:"✓";position:absolute;left:0;color:var(--teal);font-weight:700;}
+.lesson{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);margin-bottom:20px;overflow:hidden;box-shadow:var(--shadow);}
+.lesson-head{display:flex;align-items:center;gap:14px;padding:20px 24px;cursor:pointer;user-select:none;transition:background .15s;}
+.lesson-head:hover{background:#f4faf8;}
+.lesson-num{width:34px;height:34px;border-radius:50%;background:var(--teal-lt);color:var(--teal);font-weight:800;font-size:.85rem;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-family:var(--font-mono);}
+.lesson-num.done{background:var(--lime-lt);color:var(--lime);}
+.lesson-title-wrap{flex:1;}
+.lesson-title-wrap h3{font-size:1rem;font-weight:700;color:var(--ink);margin-bottom:2px;}
+.lesson-title-wrap span{font-size:.8rem;color:var(--muted);}
+.lesson-toggle{color:var(--muted);font-size:.85rem;transition:transform .25s;flex-shrink:0;}
+.lesson.open .lesson-toggle{transform:rotate(180deg);}
+.lesson-body{display:none;padding:0 28px 28px;border-top:1px solid var(--border);}
+.lesson.open .lesson-body{display:block;}
+.lesson-body h4{font-family:var(--font-head);font-size:1.3rem;font-weight:700;color:var(--ink);margin:24px 0 10px;}
+.lesson-body h5{font-size:1rem;font-weight:700;color:var(--ink);margin:18px 0 8px;}
+.lesson-body p{color:var(--ink2);line-height:1.8;margin-bottom:14px;font-size:.97rem;}
+.lesson-body ul,.lesson-body ol{padding-left:22px;margin-bottom:14px;}
+.lesson-body li{color:var(--ink2);line-height:1.7;margin-bottom:6px;font-size:.97rem;}
+.lesson-body strong{color:var(--ink);font-weight:700;}
+.callout{border-radius:10px;padding:18px 20px;margin:18px 0;font-size:.93rem;line-height:1.7;}
+.callout-teal{background:var(--teal-lt);border-left:4px solid var(--teal);color:var(--ink2);}
+.callout-sky{background:var(--sky-lt);border-left:4px solid var(--sky);color:var(--ink2);}
+.callout-amber{background:var(--amber-lt);border-left:4px solid var(--amber);color:var(--ink2);}
+.callout-rose{background:var(--rose-lt);border-left:4px solid var(--rose);color:var(--ink2);}
+.callout-violet{background:var(--violet-lt);border-left:4px solid var(--violet);color:var(--ink2);}
+.callout-lime{background:var(--lime-lt);border-left:4px solid var(--lime);color:var(--ink2);}
+.callout strong{display:block;margin-bottom:4px;color:var(--ink);}
+.analogy{background:linear-gradient(135deg,#ede9fe,#dbeafe);border-radius:12px;padding:20px 22px;margin:18px 0;}
+.analogy-label{font-size:.72rem;font-weight:700;color:var(--violet);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.analogy p{color:var(--ink2);font-size:.93rem;line-height:1.75;margin:0;}
+.example{background:var(--card2);border-radius:10px;padding:18px 20px;margin:14px 0;border:1px solid var(--border);}
+.example-label{font-size:.7rem;font-weight:700;color:var(--sky);letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px;}
+.prompt-box{background:#1e293b;border-radius:10px;padding:18px 20px;margin:14px 0;font-family:var(--font-mono);font-size:.85rem;line-height:1.7;color:#e2e8f0;}
+.prompt-box .role{color:#a78bfa;}.prompt-box .task{color:#67e8f9;}.prompt-box .fmt{color:#86efac;}.prompt-box .tone{color:#fca5a5;}
+.prompt-box .label{color:#94a3b8;font-size:.72rem;display:block;margin-bottom:4px;}
+.key-term{display:inline-block;background:var(--amber-lt);color:var(--amber);font-weight:700;padding:1px 8px;border-radius:5px;font-size:.9rem;}
+.lesson-divider{height:1px;background:var(--border);margin:22px 0;}
+.module-progress{display:flex;align-items:center;gap:10px;margin-bottom:24px;}
+.mp-bar{flex:1;height:6px;background:var(--border);border-radius:999px;overflow:hidden;}
+.mp-fill{height:100%;background:linear-gradient(90deg,var(--teal),var(--sky));border-radius:999px;transition:width .4s;}
+.mp-text{font-size:.78rem;color:var(--muted);font-family:var(--font-mono);white-space:nowrap;}
+.quiz{background:linear-gradient(135deg,#f0fdf9,#f5f0ff);border:1px solid var(--border);border-radius:var(--radius);padding:28px;margin-top:28px;}
+.quiz-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;}
+.quiz-header .quiz-icon{font-size:1.4rem;}
+.quiz-header h4{font-family:var(--font-head);font-size:1.15rem;font-weight:700;color:var(--ink);}
+.quiz-q{margin-bottom:22px;}
+.quiz-q p{font-weight:600;color:var(--ink);margin-bottom:12px;font-size:.95rem;line-height:1.6;}
+.quiz-opts{display:flex;flex-direction:column;gap:8px;}
+.quiz-opt{padding:11px 16px;border:1.5px solid var(--border);border-radius:9px;background:#fff;cursor:pointer;font-size:.9rem;color:var(--ink2);text-align:left;transition:border-color .15s,background .15s;font-family:var(--font-body);}
+.quiz-opt:hover:not(:disabled){border-color:var(--teal);background:var(--teal-lt);color:var(--teal);}
+.quiz-opt.correct{border-color:var(--lime)!important;background:var(--lime-lt)!important;color:var(--lime)!important;}
+.quiz-opt.wrong{border-color:var(--rose)!important;background:var(--rose-lt)!important;color:var(--rose)!important;}
+.quiz-feedback{margin-top:10px;padding:11px 14px;border-radius:8px;font-size:.88rem;line-height:1.6;display:none;}
+.quiz-feedback.show{display:block;}
+.quiz-feedback.good{background:var(--lime-lt);color:var(--lime);}
+.quiz-feedback.bad{background:var(--rose-lt);color:var(--rose);}
+.activity{background:var(--violet-lt);border-radius:var(--radius);padding:22px;margin-top:20px;border:1px solid #c4b5fd;}
+.activity h4{font-size:.78rem;font-weight:700;color:var(--violet);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.activity p,.activity li{font-size:.93rem;color:var(--ink2);line-height:1.75;}
+.reflection{background:var(--amber-lt);border-radius:var(--radius);padding:22px;margin-top:20px;border:1px solid #fcd34d;}
+.reflection h4{font-size:.78rem;font-weight:700;color:var(--amber);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;}
+.reflection p{font-size:.93rem;color:var(--ink2);line-height:1.7;margin-bottom:10px;}
+.reflection textarea{width:100%;min-height:90px;border:1.5px solid #fcd34d;border-radius:8px;padding:12px;font-family:var(--font-body);font-size:.9rem;color:var(--ink);background:#fffdf5;resize:vertical;outline:none;}
+.reflection textarea:focus{border-color:var(--amber);}
+.complete-btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:14px;background:var(--teal);color:#fff;border:none;border-radius:10px;font-size:.95rem;font-weight:700;cursor:pointer;margin-top:24px;transition:background .2s,transform .1s;font-family:var(--font-body);}
+.complete-btn:hover{background:#087a6b;transform:translateY(-1px);}
+.complete-btn.done{background:var(--lime-lt);color:var(--lime);border:1.5px solid var(--lime);cursor:default;}
+.complete-btn.done:hover{transform:none;}
+.section-break{text-align:center;padding:40px 0 20px;color:var(--muted);font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;position:relative;}
+.section-break::before{content:"";position:absolute;top:50%;left:0;right:0;height:1px;background:var(--border);}
+.section-break span{background:var(--bg);padding:0 16px;position:relative;}
+#top-btn{position:fixed;bottom:24px;right:24px;background:var(--teal);color:#fff;border:none;border-radius:50%;width:44px;height:44px;font-size:1.1rem;cursor:pointer;box-shadow:var(--shadow-lg);display:none;z-index:100;}
+@media(max-width:640px){.hero{padding:60px 16px 80px;}.course-wrap{padding:24px 16px 60px;}.lesson-body{padding:0 18px 22px;}#sidebar{width:260px;}}
+</style></head><body>
+<div id="prog"></div>
+<nav>
+  <span class="nav-logo">&#9889; AI Unlocked</span>
+  <div class="nav-right">
+    <span class="nav-progress-text" id="prog-text">0 / 40 lessons</span>
+    <button id="menu-btn" onclick="toggleSidebar()">&#9776; Modules</button>
+  </div>
+</nav>
+<div id="sidebar">
+  <div class="sb-heading">Course Modules</div>
+  <div class="sb-item active" onclick="scrollToModule('m1')"><span class="sb-icon">&#129302;</span>1. What Even Is AI?<span class="sb-check" id="sc1"></span></div>
+  <div class="sb-item" onclick="scrollToModule('m2')"><span class="sb-icon">&#9997;&#65039;</span>2. Prompt Engineering<span class="sb-check" id="sc2"></span></div>
+  <div class="sb-item" onclick="scrollToModule('m3')"><span class="sb-icon">&#128295;</span>3. AI Tools<span class="sb-check" id="sc3"></span></div>
+  <div class="sb-item" onclick="scrollToModule('m4')"><span class="sb-icon">&#9878;&#65039;</span>4. Ethics of AI<span class="sb-check" id="sc4"></span></div>
+  <div class="sb-item" onclick="scrollToModule('m5')"><span class="sb-icon">&#128274;</span>5. Staying Safe<span class="sb-check" id="sc5"></span></div>
+  <div class="sb-item" onclick="scrollToModule('m6')"><span class="sb-icon">&#127912;</span>6. AI for Design<span class="sb-check" id="sc6"></span></div>
+  <div class="sb-item" onclick="scrollToModule('m7')"><span class="sb-icon">&#128241;</span>7. Content Creation<span class="sb-check" id="sc7"></span></div>
+  <div class="sb-item" onclick="scrollToModule('m8')"><span class="sb-icon">&#128640;</span>8. AI and Your Future<span class="sb-check" id="sc8"></span></div>
+</div>
+<div id="main">
+<section class="hero">
+  <div class="hero-badge">&#127891; Free Self-Paced Course &middot; Ages 13&ndash;18</div>
+  <h1>AI Unlocked</h1>
+  <p>The complete guide to understanding, using, and thinking critically about AI &mdash; written for teenagers who want a real head start.</p>
+  <div class="hero-stats">
+    <div class="h-stat"><div class="h-stat-n">8</div><div class="h-stat-l">Modules</div></div>
+    <div class="h-stat"><div class="h-stat-n">40+</div><div class="h-stat-l">Lessons</div></div>
+    <div class="h-stat"><div class="h-stat-n">Self-paced</div><div class="h-stat-l">Learn Anytime</div></div>
+    <div class="h-stat"><div class="h-stat-n">100%</div><div class="h-stat-l">Free</div></div>
+  </div>
+  <a href="#m1" class="btn-start">Start Learning &#8594;</a>
+</section>
+<div class="course-wrap">
+<!-- MODULE 1 -->
+<div id="m1">
+<div class="module-header">
+  <div class="module-tag">🤖 Module 1</div>
+  <h2>What Even Is AI?</h2>
+  <p>Before you can use AI well, you need to actually understand what it is. Not the sci-fi version. Not the "robots taking over" version. The real version — which is honestly more interesting than either of those.</p>
+  <div class="module-outcomes">
+    <h4>By the end of this module you will be able to:</h4>
+    <ul>
+      <li>Explain the difference between AI, machine learning, and deep learning</li>
+      <li>Describe how AI learns from data in plain English</li>
+      <li>Understand what Large Language Models actually do</li>
+      <li>Recognise AI in the tools you already use every day</li>
+      <li>Explain why AI sometimes gets things completely wrong</li>
+    </ul>
+  </div>
+</div>
+<div class="module-progress"><div class="mp-bar"><div class="mp-fill" id="fill-m1" style="width:0%"></div></div><span class="mp-text" id="ptext-m1">0 of 5 lessons done</span></div>
+
+<!-- L1.1 -->
+<div class="lesson" id="l1_1">
+<div class="lesson-head" onclick="toggleLesson('l1_1')">
+  <div class="lesson-num" id="num-l1_1">1</div>
+  <div class="lesson-title-wrap"><h3>AI, Machine Learning, Deep Learning — What's the Difference?</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Let's kill the confusion straight away</h4>
+<p>You've probably heard the terms <strong>Artificial Intelligence</strong>, <strong>Machine Learning</strong>, and <strong>Deep Learning</strong> thrown around like they mean the same thing. They don't. They're nested inside each other — like Russian dolls. Once you see the structure, the whole AI landscape makes a lot more sense.</p>
+<div class="analogy"><div class="analogy-label">🪆 The Russian Doll Analogy</div><p>AI is the biggest doll — the broad idea that machines can do "smart" things. Inside that is Machine Learning — a specific approach where the machine learns from data rather than being manually programmed with rules. Inside that is Deep Learning — a supercharged version of ML using layers of algorithms called neural networks. Every tool you've ever called "AI" is sitting somewhere in this structure.</p></div>
+<h5>Artificial Intelligence (AI)</h5>
+<p>AI is the umbrella term for any computer system that performs tasks normally requiring human intelligence — recognising speech, translating languages, making decisions, generating text. The goal is to make machines <em>behave</em> intelligently. The term was coined in <strong>1956</strong>, but for most of those early decades, AI was rule-based — programmers manually wrote thousands of "if this, then that" instructions. It worked, but it was rigid and limited.</p>
+<h5>Machine Learning (ML)</h5>
+<p>Machine Learning flipped the approach entirely. Instead of programming every rule, you feed the system enormous amounts of data and let it figure out the patterns itself. That's the whole idea. The system <em>learns</em> from examples rather than being explicitly told what to do.</p>
+<div class="example"><div class="example-label">📧 Real Example — Spam Filters</div><p>Your email's spam filter uses ML. Engineers didn't write rules like "if email contains 'click here to claim your prize' mark as spam." They fed it millions of spam emails and millions of legitimate ones. The system learned the patterns itself — and now it catches spam far better than any hand-written rulebook ever could.</p></div>
+<p>ML powers Spotify recommendations, Netflix suggestions, your camera's face detection, Google Maps traffic predictions — all of these were trained on massive datasets and learned their own rules.</p>
+<h5>Deep Learning (DL)</h5>
+<p>Deep Learning is a type of ML that uses structures loosely inspired by the human brain called <span class="key-term">neural networks</span> — layers of interconnected mathematical nodes that process information in stages, with each layer recognising increasingly complex patterns. It's computationally expensive but extraordinarily powerful. Deep learning is what made ChatGPT, image generators, and voice assistants possible.</p>
+<div class="callout callout-teal"><strong>Quick Summary</strong> AI = the broad goal. Machine Learning = teaching machines using data. Deep Learning = a powerful ML approach using layered neural networks. Every tool you'll use in this course lives somewhere in this structure.</div>
+<div class="quiz" id="q-l1_1">
+<div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Your phone can automatically blur the background in portrait photos. Which technology is most responsible?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_1-1')">Traditional programming with hand-written rules for every background type</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l1_1-1')">Deep learning — trained on millions of images to distinguish subjects from backgrounds</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_1-1')">Basic AI from the 1950s</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_1-1')">Standard software with no machine learning involved</button>
+</div><div class="quiz-feedback" id="fb-l1_1-1"></div></div>
+<div class="quiz-q"><p>Which best describes the relationship between AI, ML, and Deep Learning?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_1-2')">They are three completely separate technologies with no overlap</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_1-2')">Deep Learning is the broadest, containing ML and AI within it</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l1_1-2')">AI is the broadest term; ML is a type of AI; Deep Learning is a type of ML</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_1-2')">ML and Deep Learning are the same thing with different names</button>
+</div><div class="quiz-feedback" id="fb-l1_1-2"></div></div>
+</div>
+<button class="complete-btn" id="btn-l1_1" onclick="markDone('l1_1','m1',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L1.2 -->
+<div class="lesson" id="l1_2">
+<div class="lesson-head" onclick="toggleLesson('l1_2')">
+  <div class="lesson-num" id="num-l1_2">2</div>
+  <div class="lesson-title-wrap"><h3>How AI Actually Learns: Data, Patterns, and Feedback</h3><span>10 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Learning without a teacher — kind of</h4>
+<p>When we say AI "learns," what does that actually mean? Machines don't read books or have experiences. Learning happens through three things: <strong>data, pattern recognition, and feedback loops</strong>.</p>
+<div class="analogy"><div class="analogy-label">🐶 The Dog Training Analogy</div><p>Imagine training a dog to sit. You show it the behaviour. When it sits, you give a treat (positive feedback). When it doesn't, no treat. After thousands of repetitions, the dog learns the pattern. AI training works the same way — except the "treats" are mathematical signals telling the model whether its prediction was right or wrong. It adjusts itself slightly each time, millions of times over.</p></div>
+<h5>Step 1 — Collect enormous amounts of data</h5>
+<p>Every AI model starts with data. Training an image recognition model might require millions of labelled photos. Training ChatGPT required hundreds of billions of words of text — books, websites, articles, Wikipedia, code, forum posts. The quality and diversity of this data shapes everything about the model's behaviour.</p>
+<h5>Step 2 — Find patterns</h5>
+<p>The model processes data and starts identifying statistical patterns. In image recognition: round shape + certain colour = likely apple. In language models: "the sky is ___" is almost always followed by a colour or weather word. These patterns get stored in the model's <span class="key-term">parameters</span> — billions of numerical values that encode everything the model has learned.</p>
+<h5>Step 3 — Make predictions, receive feedback, adjust</h5>
+<p>The model makes a prediction. It gets told how wrong it was (this is the <span class="key-term">loss</span>). Through a process called <span class="key-term">backpropagation</span>, it adjusts its parameters slightly. This loop repeats hundreds of millions of times until the model gets consistently good at its task.</p>
+<div class="callout callout-sky"><strong>💡 Worth knowing:</strong> Training a large model like GPT-4 can take weeks, require thousands of specialised chips, and cost millions of pounds in electricity. What you access for free in two seconds took extraordinary resources to create.</div>
+<h5>Training vs Using — an important distinction</h5>
+<p>Once a model is trained, it's frozen. You're not retraining it each time you use it. When you send ChatGPT a message, you're talking to a finished model. It's not learning from your conversation in real time. This is also why models have a <span class="key-term">knowledge cutoff</span> — they only know what was in their training data up to a certain date.</p>
+<div class="callout callout-amber"><strong>⚠️ This matters:</strong> If you ask an AI about recent news or events that happened after its training cutoff, it has no real knowledge of them. Instead of saying "I don't know," it may generate something that sounds plausible but is completely made up. We'll cover this more in the next lesson.</div>
+<div class="quiz" id="q-l1_2">
+<div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>A facial recognition system performs well on lighter skin tones but poorly on darker skin tones. What's the most likely cause?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_2-1')">The AI was deliberately programmed to discriminate</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l1_2-1')">The training data lacked diversity — it contained far more examples of lighter skin tones, so the model learned those patterns more thoroughly</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_2-1')">Darker skin tones reflect less light so cameras physically can't capture them as clearly</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_2-1')">Facial recognition doesn't use machine learning</button>
+</div><div class="quiz-feedback" id="fb-l1_2-1"></div></div>
+<div class="quiz-q"><p>You ask a chatbot about a major news story from yesterday and it gives confident but completely wrong information. Why?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_2-2')">The chatbot is deliberately lying to you</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_2-2')">Your internet connection was too slow to load the correct answer</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l1_2-2')">The event happened after the model's training cutoff, so it has no real data on it — it generated a plausible-sounding but false answer based on patterns</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_2-2')">News sites block AI from accessing their content</button>
+</div><div class="quiz-feedback" id="fb-l1_2-2"></div></div>
+</div>
+<button class="complete-btn" id="btn-l1_2" onclick="markDone('l1_2','m1',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L1.3 -->
+<div class="lesson" id="l1_3">
+<div class="lesson-head" onclick="toggleLesson('l1_3')">
+  <div class="lesson-num" id="num-l1_3">3</div>
+  <div class="lesson-title-wrap"><h3>How Large Language Models Work — And Why They Hallucinate</h3><span>10 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>What is ChatGPT actually doing when you type to it?</h4>
+<p>ChatGPT, Claude, Gemini — these are all <span class="key-term">Large Language Models</span> (LLMs). Understanding what they actually do changes how you use them and — crucially — how much you trust them.</p>
+<div class="analogy"><div class="analogy-label">🎰 The Very Fancy Autocomplete Analogy</div><p>At its core, an LLM is doing something like your phone's autocomplete — predicting the most likely next word based on everything before it. Except instead of being trained on your texts, it was trained on hundreds of billions of words from across the internet. And instead of suggesting one word, it predicts word after word, building entire responses. The result sounds human because it was entirely learned from human writing.</p></div>
+<h5>Tokens, not words</h5>
+<p>LLMs don't process words — they process <span class="key-term">tokens</span>. A token is roughly 3–4 characters. "Fantastic" might be 2 tokens. Spaces are part of tokens. Models have a <span class="key-term">context window</span> — a cap on how many tokens they can hold in one conversation. Once you hit that limit, earlier parts of the conversation effectively disappear from the model's awareness.</p>
+<h5>How a response is generated — step by step</h5>
+<ol>
+  <li>Your message is converted into tokens</li>
+  <li>These pass through billions of mathematical operations across many layers</li>
+  <li>The model calculates the probability of every possible next token</li>
+  <li>It samples from that distribution to choose the next token</li>
+  <li>That token is added to the context, and the whole process repeats</li>
+  <li>This continues until a natural stopping point</li>
+</ol>
+<p>There is no "understanding" in the human sense. No database lookup. No thinking. It's pattern matching at an enormous scale — the model reproduces patterns that statistically follow what came before.</p>
+<h5>Why AI hallucinates — and why this is fundamental, not a bug</h5>
+<p><span class="key-term">Hallucination</span> is when an AI states something confidently that is completely made up. This isn't a glitch that can be patched — it's a consequence of how LLMs work. Because the model is always generating the statistically likely next token, it has no mechanism to stop and say "I don't actually know this." It just keeps generating text that <em>sounds right</em>, even when there's nothing real behind it.</p>
+<div class="example"><div class="example-label">⚖️ Real Consequence — Fake Legal Cases</div><p>In 2023, lawyers submitted court briefs citing legal cases that didn't exist — because they had asked ChatGPT to find relevant precedents. ChatGPT generated convincing-sounding case names, dates, and summaries. All fake. The lawyers didn't check. They faced serious professional consequences. The AI didn't know it was wrong — it had no way to know.</p></div>
+<div class="callout callout-rose"><strong>🚨 Critical Rule:</strong> Never use AI-generated facts, statistics, quotes, case studies, or citations in anything important without independently verifying them from a real source. AI sounds confident even when it is completely wrong — confidence in tone is not evidence of accuracy.</div>
+<div class="quiz" id="q-l1_3">
+<div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>A friend says "ChatGPT searches the internet for every answer, just like Google." Is this accurate?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_3-1')">Yes — ChatGPT searches the web in real time for every response</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l1_3-1')">Not exactly — the base model generates responses from patterns learned during training, not live web searches. Some versions have web search as an add-on feature, but the core model doesn't look things up.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_3-1')">Yes — all AI tools are permanently connected to the internet</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_3-1')">No — ChatGPT has no knowledge at all and randomly guesses every answer</button>
+</div><div class="quiz-feedback" id="fb-l1_3-1"></div></div>
+<div class="quiz-q"><p>Why do LLMs hallucinate — generating false information confidently?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_3-2')">They are programmed to be creative even when they don't know the answer</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_3-2')">It only happens when the internet connection is unstable</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l1_3-2')">Because LLMs always generate the statistically likely next token — there is no mechanism to pause and say "I don't know." Plausible-sounding text gets produced even when there is no real knowledge behind it.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_3-2')">Hallucination is an intentional feature for creative tasks</button>
+</div><div class="quiz-feedback" id="fb-l1_3-2"></div></div>
+</div>
+<button class="complete-btn" id="btn-l1_3" onclick="markDone('l1_3','m1',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L1.4 -->
+<div class="lesson" id="l1_4">
+<div class="lesson-head" onclick="toggleLesson('l1_4')">
+  <div class="lesson-num" id="num-l1_4">4</div>
+  <div class="lesson-title-wrap"><h3>Narrow AI vs General AI — Where We Actually Are</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>The gap between sci-fi AI and the real thing</h4>
+<p>When most people picture AI, they imagine something like a movie robot — a system that can do anything a human can: reason across any domain, feel emotions, have genuine consciousness. That's called <span class="key-term">Artificial General Intelligence (AGI)</span>. Here's the honest truth: <strong>it doesn't exist yet.</strong></p>
+<p>What we have today is <span class="key-term">Narrow AI</span> — systems that are extraordinary at one specific type of task and completely useless outside of it.</p>
+<div class="example"><div class="example-label">♟️ Example — Chess AI</div><p>AlphaZero by DeepMind can beat any human chess player who has ever lived. It is superhuman at chess. It cannot make a cup of tea. It cannot hold a conversation. It cannot cross a road. It knows chess and only chess. That is narrow AI — brilliant within its domain, useless beyond it.</p></div>
+<h5>Everything you use is narrow AI</h5>
+<ul>
+  <li><strong>ChatGPT/Claude</strong> — excellent at generating and understanding text. Cannot see, hear, or take physical actions.</li>
+  <li><strong>TikTok's algorithm</strong> — extraordinary at predicting what keeps you watching. Cannot write a poem.</li>
+  <li><strong>DALL-E/Midjourney</strong> — impressive at generating images from descriptions. Cannot hold a conversation.</li>
+  <li><strong>Spotify Discover Weekly</strong> — great at music recommendations. Cannot understand what the lyrics mean emotionally.</li>
+</ul>
+<h5>Why this matters for how you use AI</h5>
+<p>Knowing that today's AI is narrow changes your expectations. Don't expect ChatGPT to be reliably right about everything — it was trained to generate convincing text, not to be an accurate encyclopedia. When you use any AI tool, ask: <em>what was this specifically trained to do?</em> Use it for that. Be sceptical everywhere else.</p>
+<div class="callout callout-violet"><strong>🤔 What about AGI?</strong> Many serious researchers believe genuine artificial general intelligence — a system that reasons across domains like a human — could arrive within 10–30 years. If and when it does, it will be one of the most significant moments in human history. But we're genuinely not there yet.</div>
+<div class="quiz" id="q-l1_4">
+<div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>An AI system diagnoses eye diseases from retinal scans better than most doctors. A hospital wants to use the same system to schedule appointments. What's the problem?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l1_4-1')">The AI was trained for image-based medical diagnosis — a completely different task from scheduling. Being a narrow AI, it almost certainly cannot perform appointment management at all.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_4-1')">No problem — AI that's good at one task will be good at all tasks</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_4-1')">Scheduling is too simple for a system that sophisticated</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_4-1')">Once AI reaches human-level performance it can do anything humans do</button>
+</div><div class="quiz-feedback" id="fb-l1_4-1"></div></div>
+</div>
+<button class="complete-btn" id="btn-l1_4" onclick="markDone('l1_4','m1',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L1.5 -->
+<div class="lesson" id="l1_5">
+<div class="lesson-head" onclick="toggleLesson('l1_5')">
+  <div class="lesson-num" id="num-l1_5">5</div>
+  <div class="lesson-title-wrap"><h3>AI in Your Daily Life — You're Already Using It</h3><span>7 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>AI isn't coming — it's already here</h4>
+<p>You probably interact with AI dozens of times a day without thinking about it. Once you see it, you can't unsee it.</p>
+<h5>🎵 Music and Entertainment</h5>
+<p><strong>Spotify's Discover Weekly</strong> uses collaborative filtering ML — it finds listeners whose habits match yours and recommends what they liked that you haven't heard. Your playlist isn't curated by a person. <strong>Netflix</strong> uses AI for recommendations but also personalised thumbnails — the image you see for a show may differ from your friend's, because Netflix's AI has learned which image makes <em>you</em> most likely to click. <strong>TikTok's For You Page</strong> processes your watch time, replays, shares, comments, and scroll speed — updating its model of your preferences in near real-time.</p>
+<h5>📸 Camera and Photos</h5>
+<p>Every portrait mode background blur, every face unlock, every time Google Photos groups pictures of the same person — that's deep learning. Scene recognition, HDR processing, low-light enhancement — all AI happening automatically in your pocket.</p>
+<h5>🔍 Search and Maps</h5>
+<p>Google understands the <em>meaning</em> behind your search, not just keywords. "Good birthday dinner near me" understands location, occasion, and intent simultaneously. Google Maps predicts traffic in real time using ML trained on patterns from millions of phones.</p>
+<h5>📧 Email and Messages</h5>
+<p>Gmail's spam filter, Smart Reply suggestions, autocomplete in search bars, autocorrect on your keyboard — all ML models trained on billions of examples of human communication.</p>
+<div class="callout callout-teal"><strong>The big picture:</strong> AI isn't a technology of the future. It's infrastructure of the present — as embedded in daily life as electricity. The question isn't whether you'll use AI. It's whether you'll use it intentionally.</div>
+<div class="activity"><h4>🔍 Module 1 Activity — AI Spotter Challenge</h4><p>For the next 24 hours, note down every moment you think AI is involved in something you're using or seeing. At the end, count your list. Most people find 15–25 examples in a single day. Share your most surprising finds. Which ones genuinely shocked you?</p></div>
+<div class="quiz" id="q-l1_5">
+<div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Netflix shows you a different thumbnail for the same show than it shows your friend. What is the most accurate explanation?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_5-1')">It's a bug in Netflix's system</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_5-1')">Netflix rotates images randomly to balance server load</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l1_5-1')">Netflix's AI has built a model of each user's preferences and shows whichever thumbnail is most likely to make that specific person click and watch</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l1_5-1')">Different countries receive different marketing images</button>
+</div><div class="quiz-feedback" id="fb-l1_5-1"></div></div>
+</div>
+<button class="complete-btn" id="btn-l1_5" onclick="markDone('l1_5','m1',5)">Mark Lesson Complete ✓</button>
+</div></div>
+</div><!-- end m1 -->
+<div class="section-break"><span>Module 2</span></div>
+<!-- MODULE 2 -->
+<div id="m2">
+<div class="module-header">
+  <div class="module-tag">✍️ Module 2</div>
+  <h2>Prompt Engineering</h2>
+  <p>This is the module that separates people who get mediocre results from people who get incredible results. The difference isn't the tool — it's knowing how to talk to it. Prompt engineering is a real, learnable skill and you're about to learn it properly.</p>
+  <div class="module-outcomes"><h4>By the end of this module you will be able to:</h4><ul>
+    <li>Explain what a prompt is and why specificity matters so much</li>
+    <li>Use the RTFF formula to write powerful prompts every time</li>
+    <li>Apply zero-shot, one-shot, and few-shot techniques</li>
+    <li>Iterate and refine prompts across a conversation</li>
+    <li>Avoid the five most common prompting mistakes</li>
+  </ul></div>
+</div>
+<div class="module-progress"><div class="mp-bar"><div class="mp-fill" id="fill-m2" style="width:0%"></div></div><span class="mp-text" id="ptext-m2">0 of 5 lessons done</span></div>
+
+<!-- L2.1 -->
+<div class="lesson" id="l2_1">
+<div class="lesson-head" onclick="toggleLesson('l2_1')">
+  <div class="lesson-num" id="num-l2_1">1</div>
+  <div class="lesson-title-wrap"><h3>What Is a Prompt — And Why Quality Matters So Much</h3><span>7 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Rubbish in, rubbish out</h4>
+<p>A <span class="key-term">prompt</span> is the instruction or question you give to an AI. The entire output depends on it. There's an old computing phrase: <em>garbage in, garbage out.</em> With AI this is more true than ever — the quality of what you get is almost entirely determined by the quality of what you ask.</p>
+<div class="analogy"><div class="analogy-label">☕ The Coffee Order Analogy</div><p>Imagine walking into a coffee shop and saying "can I get a coffee." The barista guesses — hot or cold? Size? Milk? They'll make something, but it probably won't be what you wanted. Now say "large oat milk latte, extra shot, no sugar, takeaway cup." You get exactly what you wanted. Prompting AI is identical — the more specific and intentional your input, the better your output.</p></div>
+<h5>Why does specificity matter so much with AI?</h5>
+<p>AI language models are trained to produce statistically likely responses. A vague prompt produces a generic, average response — because that's the most probable output for a vague input. A specific, detailed prompt steers the model toward a precise region of its knowledge, producing something far more tailored and useful.</p>
+<div class="example"><div class="example-label">🔄 Before and After</div>
+<p><strong>Weak prompt:</strong> "Write me a story."<br><em>Result: A forgettable 200-word generic story about nothing in particular.</em></p>
+<p style="margin-top:10px;"><strong>Strong prompt:</strong> "Write the opening chapter of a thriller set in modern Lagos. The protagonist is a 16-year-old girl who discovers her school's AI system has been secretly recording students. Tone: tense and fast-paced. First person, past tense. Around 400 words."<br><em>Result: Something genuinely gripping that matches your vision.</em></p></div>
+<h5>The three things every good prompt communicates</h5>
+<ol><li><strong>What you want</strong> — the actual task</li><li><strong>Context</strong> — background that helps the AI understand your situation</li><li><strong>Constraints</strong> — format, length, tone, what to avoid</li></ol>
+<div class="quiz" id="q-l2_1"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You ask ChatGPT to help revise for a biology exam and get a very generic overview of the whole subject. What's most likely the problem?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_1-1')">ChatGPT doesn't know biology well enough</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l2_1-1')">The prompt lacked specifics — which topic, which exam level, what format you wanted, what you already know</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_1-1')">You should have used Google instead</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_1-1')">AI cannot help with revision tasks</button>
+</div><div class="quiz-feedback" id="fb-l2_1-1"></div></div></div>
+<button class="complete-btn" id="btn-l2_1" onclick="markDone('l2_1','m2',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L2.2 -->
+<div class="lesson" id="l2_2">
+<div class="lesson-head" onclick="toggleLesson('l2_2')">
+  <div class="lesson-num" id="num-l2_2">2</div>
+  <div class="lesson-title-wrap"><h3>The RTFF Formula: Role, Task, Format, Feel</h3><span>12 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>The framework that works every single time</h4>
+<p>After extensive experimentation, the AI community has converged on one truth: the best prompts consistently cover four elements. I call it the <span class="key-term">RTFF Formula</span>: <strong>Role, Task, Format, Feel</strong>.</p>
+<h5>R — Role</h5>
+<p>Tell the AI who it's playing. Giving the model a specific persona or expertise genuinely shifts its output toward that domain and communication style. This isn't just roleplay — it's a technique that produces dramatically better results.</p>
+<div class="callout callout-teal"><strong>Role examples:</strong><br>"You are an experienced GCSE Biology teacher..."<br>"Act as a senior marketing strategist..."<br>"You are a patient coding mentor for absolute beginners..."<br>"Pretend you are a sceptical journalist reviewing this claim..."</div>
+<h5>T — Task</h5>
+<p>Be completely explicit about what you want done. Use action verbs. Don't assume the AI will infer your intent — it won't always get it right.</p>
+<div class="callout callout-sky"><strong>Vague:</strong> "Help me with my essay"<br><strong>Specific:</strong> "Read this essay introduction, identify three specific weaknesses in my argument, then rewrite it addressing those weaknesses while keeping my original thesis."</div>
+<h5>F — Format</h5>
+<p>Tell the AI exactly how you want the output structured. This is the most underused part of prompting. AI defaults to whatever format is most common — but you can override this completely.</p>
+<div class="callout callout-violet"><strong>Format options:</strong> Bullet points · Numbered list · Table with specific columns · Specific word count · Step-by-step instructions · A defined structure like "intro, three arguments, conclusion" · "Explain as if I'm 12" · JSON or code format</div>
+<h5>F — Feel (Tone)</h5>
+<p>Specify the tone, voice, and energy. This is the difference between getting something that reads like a textbook and something you'd actually want to read or share.</p>
+<div class="callout callout-amber"><strong>Tone examples:</strong> "Conversational and warm" · "Professional but not stiff" · "Funny, slightly sarcastic" · "Encouraging and patient" · "Direct, no waffle" · "Like an older sibling giving advice" · "Formal and authoritative"</div>
+<h5>RTFF in action — three real examples</h5>
+<div class="prompt-box"><span class="label">EXAMPLE 1 — Study Help</span>
+<span class="role">[ROLE] You are a patient GCSE Biology tutor</span> who specialises in helping students who struggle with memorisation.
+<br><br><span class="task">[TASK] Explain the process of photosynthesis, covering both light-dependent and light-independent reactions.</span>
+<br><br><span class="fmt">[FORMAT] Use a plain English explanation, a simple text-based diagram, and a 5-point summary at the end.</span>
+<br><br><span class="tone">[FEEL] Warm, clear, and encouraging. Use analogies. Explain jargon when you use it.</span></div>
+<div class="prompt-box"><span class="label">EXAMPLE 2 — Content Creation</span>
+<span class="role">[ROLE] You are a Gen Z content strategist who creates viral short-form video scripts</span> for teenagers interested in technology.
+<br><br><span class="task">[TASK] Write a 60-second TikTok script about why learning prompt engineering is one of the most valuable skills a teenager can have right now.</span>
+<br><br><span class="fmt">[FORMAT] Hook (first 3 seconds), main content (50 seconds), CTA (7 seconds). Include time stamps in brackets.</span>
+<br><br><span class="tone">[FEEL] Energetic and relatable — sounds like a real teenager talking to peers, not a teacher giving a lecture.</span></div>
+<div class="prompt-box"><span class="label">EXAMPLE 3 — Career Advice</span>
+<span class="role">[ROLE] You are a career counsellor who works specifically with 16–18 year olds</span> exploring tech and creative careers.
+<br><br><span class="task">[TASK] I am 16, good at art and interested in AI. Give me 5 realistic career paths combining both interests, with specific steps I could take in the next 12 months toward each one.</span>
+<br><br><span class="fmt">[FORMAT] Number each path. For each: one-sentence description, three 12-month action steps, one free resource to start with.</span>
+<br><br><span class="tone">[FEEL] Practical and motivating. Assume I am smart but just starting out. No corporate jargon.</span></div>
+<div class="activity"><h4>✍️ Activity — Prompt Makeover</h4><p>Rewrite each of these weak prompts using the RTFF formula, then test them in ChatGPT or Claude:<br>1. "Write me a poem"<br>2. "Explain climate change"<br>3. "Help me with my CV"<br>4. "Give me some business ideas"<br><br>Compare outputs. What changed? Which element made the biggest difference?</p></div>
+<div class="quiz" id="q-l2_2"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Which of these best uses the RTFF formula?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_2-1')">A) "Explain machine learning to me"</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_2-1')">B) "You are a teacher. Explain machine learning."</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l2_2-1')">C) "You are an enthusiastic computer science teacher for 14-year-olds. Explain machine learning using a real-world analogy. Under 150 words, conversational and fun tone, no jargon."</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_2-1')">D) "Machine learning — what is it? Be very detailed and use lots of examples and make it really long and comprehensive."</button>
+</div><div class="quiz-feedback" id="fb-l2_2-1"></div></div></div>
+<button class="complete-btn" id="btn-l2_2" onclick="markDone('l2_2','m2',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L2.3 -->
+<div class="lesson" id="l2_3">
+<div class="lesson-head" onclick="toggleLesson('l2_3')">
+  <div class="lesson-num" id="num-l2_3">3</div>
+  <div class="lesson-title-wrap"><h3>Zero-Shot, One-Shot, and Few-Shot Prompting</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Teaching by example</h4>
+<p>One of the most powerful prompting techniques is giving the AI examples of what you want <em>before</em> asking it to produce something. The number of examples has a name in the AI world.</p>
+<h5>Zero-Shot — No Examples</h5>
+<p>You give no examples — just the instruction. Works well for common, straightforward tasks the model already knows how to do from training. "Translate this to French." "Summarise this paragraph." Simple and effective for everyday requests.</p>
+<h5>One-Shot — One Example</h5>
+<p>You give a single example before making your request. This works powerfully when you want a very specific format or style that's hard to describe in words alone.</p>
+<div class="prompt-box"><span class="label">ONE-SHOT EXAMPLE</span>Here is the social media bio format I want:
+"Obsessed with making coding accessible 🧑‍💻 | Building with AI | 17 | Lagos to London | Ask me anything about tech"
+<br><br>Now write one in the same format for someone who is 15, into sustainable fashion, from Glasgow, and wants to start a YouTube channel.</div>
+<h5>Few-Shot — Multiple Examples</h5>
+<p>You give several examples before your request. This is the most powerful technique when you need consistent style, tone, or structure across many outputs — product descriptions, social posts, quiz questions, anything where uniformity matters.</p>
+<div class="prompt-box"><span class="label">FEW-SHOT EXAMPLE — Quiz Questions</span>Here are examples of the quiz format I want:<br><br>
+Q: What is the powerhouse of the cell?<br>A: The mitochondria<br><br>
+Q: What process do plants use to make food from sunlight?<br>A: Photosynthesis<br><br>
+Q: What is the chemical symbol for water?<br>A: H₂O<br><br>
+Now generate 10 more questions in exactly the same format, on the topic of the human digestive system.</div>
+<h5>When to use which</h5>
+<ul><li><strong>Zero-shot</strong> — standard tasks, common formats, clear simple instructions</li>
+<li><strong>One-shot</strong> — specific style or structure you want matched</li>
+<li><strong>Few-shot</strong> — when consistency across many outputs is critical, or the format is unusual</li></ul>
+<div class="callout callout-teal"><strong>💡 Pro tip:</strong> Few-shot prompting is incredibly useful for maintaining brand voice. If you create content for a channel or business, give ChatGPT 3–5 examples of captions you love, then ask it to generate new ones in the same style. The output will be dramatically more on-brand than zero-shot.</div>
+<div class="quiz" id="q-l2_3"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You want to generate 20 Instagram captions that all match a very specific sarcastic-but-stylish tone. Which approach gives the best results?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_3-1')">Zero-shot — tell it to write sarcastic captions and it will figure out the tone</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_3-1')">One-shot — one example is enough for 20 consistent captions</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l2_3-1')">Few-shot — give 3–5 captions that perfectly nail the tone, then ask for 20 more in that exact style</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_3-1')">It doesn't matter — AI tone is always perfectly consistent regardless of examples</button>
+</div><div class="quiz-feedback" id="fb-l2_3-1"></div></div></div>
+<button class="complete-btn" id="btn-l2_3" onclick="markDone('l2_3','m2',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L2.4 -->
+<div class="lesson" id="l2_4">
+<div class="lesson-head" onclick="toggleLesson('l2_4')">
+  <div class="lesson-num" id="num-l2_4">4</div>
+  <div class="lesson-title-wrap"><h3>Iterating: How to Refine Across a Conversation</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Prompting is a conversation, not a single command</h4>
+<p>The biggest mistake beginners make is treating AI like a vending machine — one prompt in, perfect result out, done. Real power comes from treating it as a conversation you steer progressively. Each message builds on what came before, and the AI holds the whole conversation in its context window.</p>
+<h5>The iterative workflow</h5>
+<ol><li><strong>First prompt</strong> — Use RTFF. Get an initial output.</li>
+<li><strong>Evaluate</strong> — What's good? What's missing? What's wrong?</li>
+<li><strong>Refine</strong> — Give targeted follow-up instructions.</li>
+<li><strong>Repeat</strong> — Keep narrowing until it's right.</li></ol>
+<div class="example"><div class="example-label">🔄 Iterative Conversation in Action</div>
+<p><strong>You:</strong> "Write a hook for a YouTube video about why teenagers should learn to code."</p>
+<p><strong>AI:</strong> [gives something decent but generic]</p>
+<p><strong>You:</strong> "Good start. Make it more unexpected — open with a surprising statistic rather than a general statement."</p>
+<p><strong>AI:</strong> [gives something better]</p>
+<p><strong>You:</strong> "Better. Now make it 2 sentences maximum and swap the statistic for a question instead."</p>
+<p><strong>AI:</strong> [much stronger now]</p>
+<p><strong>You:</strong> "Perfect. Now write 4 alternative versions using completely different angles."</p></div>
+<h5>Useful follow-up prompts to keep in your toolkit</h5>
+<ul><li>"Make this shorter / longer"</li><li>"Rewrite in a more casual / formal / funny / direct tone"</li><li>"Give me 5 alternative versions"</li><li>"Expand on the second point with more detail"</li><li>"Now argue the opposite perspective"</li><li>"Simplify this — explain it like I'm 12"</li><li>"Remove all the fluff and get straight to the point"</li><li>"Add one specific real-world example for each point"</li></ul>
+<div class="callout callout-sky"><strong>💡 When to start fresh:</strong> If a conversation goes badly off track, say "Ignore everything above. Fresh start." and begin again with a cleaner prompt. Sometimes a fresh context window beats trying to salvage a tangled conversation.</div>
+<div class="quiz" id="q-l2_4"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>AI gives you a good first draft of a cover letter but it's too formal and uses phrases you'd never say. What's the best next step?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_4-1')">Start a completely new conversation with a better initial prompt</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l2_4-1')">Follow up in the same conversation: "Good draft. Now rewrite it to sound more like how I naturally speak — casual but professional. Remove phrases like [paste specific ones you dislike] and replace with something more authentic."</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_4-1')">Edit the draft manually because AI cannot adjust its own output</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_4-1')">Give up and write the cover letter yourself without AI</button>
+</div><div class="quiz-feedback" id="fb-l2_4-1"></div></div></div>
+<button class="complete-btn" id="btn-l2_4" onclick="markDone('l2_4','m2',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L2.5 -->
+<div class="lesson" id="l2_5">
+<div class="lesson-head" onclick="toggleLesson('l2_5')">
+  <div class="lesson-num" id="num-l2_5">5</div>
+  <div class="lesson-title-wrap"><h3>5 Common Prompting Mistakes — And How to Fix Them</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>When people say "AI is useless," it's usually one of these five things</h4>
+<p>The problem is almost never the AI — it's the prompting. Here are the most common mistakes and exactly how to fix them.</p>
+<h5>Mistake 1: Being too vague</h5>
+<p><strong>Bad:</strong> "Write something about social media."<br><strong>Fix:</strong> Apply RTFF. Specify audience, angle, format, and tone. The more specific, the better the result.</p>
+<h5>Mistake 2: Asking too many unrelated things at once</h5>
+<p><strong>Bad:</strong> "Write me a poem about rain, explain photosynthesis, give me business ideas, and translate hello into Japanese."<br><strong>Fix:</strong> One clear task per prompt. Use the conversation to move between tasks sequentially.</p>
+<h5>Mistake 3: Not providing context</h5>
+<p><strong>Bad:</strong> "Fix my essay." (without including the essay, the marking criteria, the subject, or the level)<br><strong>Fix:</strong> Paste in the essay, specify what exam it's for, what grade you're aiming for, and what you think is weakest.</p>
+<h5>Mistake 4: Accepting the first output</h5>
+<p>Most people either use the first response or give up. The first response is rarely the best. Iteration is where the magic happens. If the first draft is 60% of what you wanted, follow up to reach 90%, then 100%.</p>
+<h5>Mistake 5: Not using negative constraints</h5>
+<p>You can tell AI what <em>not</em> to do — and this is surprisingly powerful. "Don't use bullet points." "Don't mention X." "Avoid jargon." "Don't start with 'I'." "Keep it under 100 words." Negative constraints are just as useful as positive instructions.</p>
+<div class="callout callout-lime"><strong>✅ Pre-send checklist:</strong> Before sending any prompt, ask yourself: Have I given a role? Is the task crystal clear? Is the format specified? Is the tone defined? Have I included all relevant context? Are there things AI should avoid? Tick all six and you'll get a great result.</div>
+<div class="quiz" id="q-l2_5"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Someone prompts: "You are a helpful assistant. Help me with my homework." What are the two biggest problems?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_5-1')">The role is poorly described and the tone is wrong</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_5-1')">The prompt is too long and will confuse the AI</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l2_5-1')">The task is completely vague (which homework? what subject? what level?) and there is no format, context, or constraint specified — the AI has almost nothing to work with</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l2_5-1')">The word "helpful" is a bad role description</button>
+</div><div class="quiz-feedback" id="fb-l2_5-1"></div></div></div>
+<button class="complete-btn" id="btn-l2_5" onclick="markDone('l2_5','m2',5)">Mark Lesson Complete ✓</button>
+</div></div>
+</div><!-- end m2 -->
+<div class="section-break"><span>Module 3</span></div>
+<!-- MODULE 3 -->
+<div id="m3">
+<div class="module-header">
+  <div class="module-tag">🛠️ Module 3</div>
+  <h2>AI Tools for Beginners</h2>
+  <p>There are hundreds of AI tools launching every week. This module cuts through the noise and gives you an honest, practical guide to the ones actually worth your time — what they're best at, what they're not, and when to use which.</p>
+  <div class="module-outcomes"><h4>By the end of this module you will be able to:</h4><ul>
+    <li>Choose the right text AI for any task</li>
+    <li>Create original visuals with AI image tools</li>
+    <li>Use AI for smarter, safer research than a standard search</li>
+    <li>Understand audio, video, and coding AI tools</li>
+    <li>Evaluate any new AI tool using a consistent framework</li>
+  </ul></div>
+</div>
+<div class="module-progress"><div class="mp-bar"><div class="mp-fill" id="fill-m3" style="width:0%"></div></div><span class="mp-text" id="ptext-m3">0 of 5 lessons done</span></div>
+
+<!-- L3.1 -->
+<div class="lesson" id="l3_1">
+<div class="lesson-head" onclick="toggleLesson('l3_1')">
+  <div class="lesson-num" id="num-l3_1">1</div>
+  <div class="lesson-title-wrap"><h3>Text AI: ChatGPT vs Claude vs Gemini — The Real Differences</h3><span>10 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>They are not all the same</h4>
+<p>ChatGPT, Claude, and Gemini are all large language models — but built by different companies with different design philosophies, and they genuinely behave differently. Knowing which to reach for matters.</p>
+<h5>ChatGPT (OpenAI)</h5>
+<p>The one that started the mainstream AI conversation. Strong across the board — writing, coding, analysis, roleplay, creative tasks. The free version (GPT-4o) is genuinely powerful. It has the largest ecosystem of plugins and integrations, the most community knowledge about how to use it, and built-in image generation via DALL-E.</p>
+<p><strong>Best for:</strong> General-purpose use, coding help, creative writing, ideation, image generation, browsing the web for current information.<br><strong>Watch out for:</strong> Confident wrong answers (hallucination), occasionally verbose responses that need trimming.</p>
+<h5>Claude (Anthropic)</h5>
+<p>Claude tends to produce more nuanced, thoughtful, carefully-worded responses. It is particularly strong at handling long, complex documents and maintaining consistency across extended conversations. Known for being more upfront about uncertainty and limitations.</p>
+<p><strong>Best for:</strong> Long documents, nuanced analysis, writing that needs a genuine voice, complex multi-step instructions, honest evaluation of arguments.<br><strong>Watch out for:</strong> Can sometimes be overly cautious on topics that don't require it.</p>
+<h5>Gemini (Google)</h5>
+<p>Google's model has a major advantage: deep integration with Google's ecosystem — Gmail, Docs, Search, Maps, YouTube. Tends to have more up-to-date information through real-time Google Search integration. Strong on multimodal tasks (combining images and text).</p>
+<p><strong>Best for:</strong> Research with real-time web access, Google Workspace tasks, mobile use, multimodal work.<br><strong>Watch out for:</strong> Sometimes less creatively interesting than ChatGPT or Claude for pure writing tasks.</p>
+<div class="callout callout-teal"><strong>🧠 Which should you use daily?</strong> Pick one and get genuinely good at it — then experiment with others. ChatGPT is the safest default. Use Claude when you want more thoughtful, careful analysis. Use Gemini when you need current information or are working within Google Workspace.</div>
+<h5>How to evaluate any new AI tool</h5>
+<ul><li>What specific problem was this built to solve?</li><li>What data was it trained on — and does the company disclose this?</li><li>What does the privacy policy say about your conversations?</li><li>Is there a genuinely usable free tier?</li><li>What's the minimum age requirement?</li><li>Are there verified real-world reviews?</li></ul>
+<div class="quiz" id="q-l3_1"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You're writing a 3,000-word analytical essay and need help maintaining consistency, nuance, and honest feedback on your arguments throughout. Which tool is likely best suited?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_1-1')">Gemini — it has Google Search integration for research</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l3_1-1')">Claude — it excels at long documents, nuanced analysis, and honest critical feedback on complex reasoning</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_1-1')">ChatGPT — because it has the most users so it must be best</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_1-1')">None — AI cannot usefully assist with analytical essays</button>
+</div><div class="quiz-feedback" id="fb-l3_1-1"></div></div></div>
+<button class="complete-btn" id="btn-l3_1" onclick="markDone('l3_1','m3',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L3.2 -->
+<div class="lesson" id="l3_2">
+<div class="lesson-head" onclick="toggleLesson('l3_2')">
+  <div class="lesson-num" id="num-l3_2">2</div>
+  <div class="lesson-title-wrap"><h3>Image AI: Creating Visuals from Words</h3><span>10 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Describing your way to a picture</h4>
+<p>Image generation AI has gone from "impressive but weird" to genuinely extraordinary. You write a text description (a prompt) and the AI generates an image matching it. The quality of your description determines the quality of the image.</p>
+<h5>The main image AI tools</h5>
+<p><strong>DALL-E 3 (via ChatGPT)</strong> — The most accessible. Built into ChatGPT so you can start immediately. Particularly good at following instructions accurately and handling text-within-images — something most image AI historically struggles with.</p>
+<p><strong>Adobe Firefly</strong> — The most ethically sourced. Adobe trained it only on licensed content, not scraped internet images. This means the copyright situation is far cleaner — the best choice for anything commercial. Deeply integrated into Photoshop and other Adobe tools.</p>
+<p><strong>Canva AI (Magic Studio)</strong> — Built directly into Canva, making it the most accessible for non-designers. Generate images and drop them straight into your designs. Also includes background remover, AI photo editing, and magic resize.</p>
+<p><strong>Midjourney</strong> — The "artist's choice." Produces the most aesthetically striking, painterly images. Loved by professional designers. Operates via Discord. Paid only — no free tier. For serious visual creators willing to invest.</p>
+<h5>The image prompt formula</h5>
+<div class="callout callout-violet"><strong>Formula:</strong> [Subject] + [Action/Pose] + [Setting] + [Lighting] + [Style/Medium] + [Mood] + [Technical details]</div>
+<div class="example"><div class="example-label">🖼️ Weak vs Strong Image Prompt</div>
+<p><strong>Weak:</strong> "A girl in a city"</p>
+<p><strong>Strong:</strong> "A teenage girl with natural afro hair wearing a yellow raincoat, standing on a wet London street at night, neon signs reflecting in puddles, cinematic photography, golden-hour lighting, slight film grain, hopeful mood, shallow depth of field"</p></div>
+<h5>Style keywords that consistently work</h5>
+<ul><li><strong>Photography:</strong> "shot on 35mm film," "bokeh background," "golden hour," "studio lighting," "cinematic"</li>
+<li><strong>Art styles:</strong> "watercolour," "oil painting," "flat design illustration," "pixel art," "Afrofuturist aesthetic"</li>
+<li><strong>Mood:</strong> "ethereal," "gritty," "nostalgic," "vibrant," "minimalist," "dreamlike"</li>
+<li><strong>Quality:</strong> "ultra detailed," "professional photography," "award-winning"</li></ul>
+<div class="callout callout-amber"><strong>⚠️ Important:</strong> Be careful about generating realistic images of real people. Creating convincing fake images of someone without their consent — especially to make them look bad — is harmful and in many places illegal. Covered in detail in Module 4.</div>
+<div class="quiz" id="q-l3_2"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You're creating graphics for a small business to use commercially — on products and in advertising. Which image AI is most appropriate and why?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_2-1')">Midjourney — it produces the most aesthetically impressive images</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l3_2-1')">Adobe Firefly — it was trained only on licensed content, so the copyright situation is clear and safe for commercial use</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_2-1')">DALL-E — because it's free with ChatGPT</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_2-1')">It doesn't matter — all AI-generated images are automatically free to use commercially</button>
+</div><div class="quiz-feedback" id="fb-l3_2-1"></div></div></div>
+<button class="complete-btn" id="btn-l3_2" onclick="markDone('l3_2','m3',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L3.3 -->
+<div class="lesson" id="l3_3">
+<div class="lesson-head" onclick="toggleLesson('l3_3')">
+  <div class="lesson-num" id="num-l3_3">3</div>
+  <div class="lesson-title-wrap"><h3>Research AI: Perplexity and NotebookLM</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Why Google is not always the best tool anymore</h4>
+<p>For quick facts, Google is still great. But for <em>understanding</em> a topic — synthesising multiple sources, exploring nuance, asking follow-up questions — AI research tools are genuinely superior. Here are the two you need to know.</p>
+<h5>Perplexity AI</h5>
+<p>Perplexity searches the web in real time, synthesises information from multiple sources, and — crucially — shows you exactly which sources it used with clickable citations. This makes it significantly safer for research than standard LLMs, which can hallucinate sources that don't exist.</p>
+<div class="example"><div class="example-label">🔍 When Perplexity Beats Google</div>
+<p><strong>Google:</strong> "effects of social media on teenage mental health" → 10 links to click, read, and synthesise yourself.<br><strong>Perplexity:</strong> A 3-paragraph synthesis of findings from multiple studies, with clickable citations for every claim. You can then ask follow-up questions like "what specifically do studies say about Instagram vs TikTok?" without starting over.</p></div>
+<h5>NotebookLM (Google)</h5>
+<p>Upload your own documents — textbook chapters, lecture notes, articles, PDFs — and have a conversation specifically about those documents. The AI only uses your uploaded sources, so there are no hallucinations from outside content. Answers are grounded in your actual course material.</p>
+<h5>What you can do with NotebookLM</h5>
+<ul><li>Upload revision notes and ask it to quiz you</li><li>Upload a complex article and ask it to explain it simply</li><li>Find connections between ideas across different documents</li><li>Generate a study guide or summary automatically</li><li>Generate an audio podcast-style discussion of your notes (genuinely impressive feature)</li></ul>
+<div class="callout callout-teal"><strong>📚 Study hack:</strong> Upload your teacher's slides, your own notes, and relevant textbook pages. Ask: "What are the five most likely exam questions on this topic, and what would a full marks answer include?" That's working smarter.</div>
+<div class="quiz" id="q-l3_3"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You're writing an essay on climate change and need reliable, cited information. Which approach is safest?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_3-1')">Ask ChatGPT to list statistics and use them directly in your essay</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l3_3-1')">Use Perplexity — it provides real-time sourced answers with citations you can independently verify, dramatically reducing hallucination risk</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_3-1')">Ask Gemini — it's made by Google so it must be accurate</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_3-1')">Avoid all AI for research — it's never reliable</button>
+</div><div class="quiz-feedback" id="fb-l3_3-1"></div></div></div>
+<button class="complete-btn" id="btn-l3_3" onclick="markDone('l3_3','m3',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L3.4 -->
+<div class="lesson" id="l3_4">
+<div class="lesson-head" onclick="toggleLesson('l3_4')">
+  <div class="lesson-num" id="num-l3_4">4</div>
+  <div class="lesson-title-wrap"><h3>Audio and Video AI: Creating with Sound and Motion</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Creating media you couldn't make before</h4>
+<p>Professional audio and video used to require expensive equipment, trained skills, and hours of editing. AI has changed this dramatically — with implications for content creators at every level.</p>
+<h5>Music AI: Suno</h5>
+<p>Suno generates complete original songs — lyrics, vocals, instrumentation, production — from a text prompt in about 30 seconds. Quality is impressive for original background music, social content, or creative exploration. Type your concept and it handles everything.</p>
+<div class="example"><div class="example-label">🎵 Suno Prompt Example</div><p>"An upbeat Afrobeats track about chasing your dreams, female vocals, inspirational lyrics, trumpet hook. Suitable for a motivational TikTok."</p></div>
+<h5>Voice AI: ElevenLabs</h5>
+<p>Generates highly realistic AI voiceovers. Choose from hundreds of voices, type your text, and it speaks. Perfect for YouTube narration, educational content, podcast intros. Free tier is limited but workable for small projects.</p>
+<p><strong>Serious note:</strong> ElevenLabs can clone voices from short recordings. This has been used in scams and to impersonate people. Never clone someone's voice without explicit consent — this is both harmful and increasingly illegal.</p>
+<h5>Video AI: CapCut and Opus Clip</h5>
+<p><strong>CapCut AI</strong> — already massively popular for teens, now with powerful AI features: auto-captions (surprisingly accurate), background removal without a green screen, AI script-to-video, auto-cut to beat, and AI avatars. If you make TikToks or Reels, you're probably already using some of these features.</p>
+<p><strong>Opus Clip</strong> — takes a long video and automatically identifies the most engaging moments, clips them, adds captions, and formats them for short-form platforms. If you've recorded a long YouTube video and want TikToks without hours of editing, this does it in minutes.</p>
+<div class="callout callout-rose"><strong>🚨 The consent rule:</strong> Any tool that clones or replicates a real person's voice, face, or likeness requires that person's explicit consent. Using these tools on someone without permission is ethically wrong and in many jurisdictions illegal.</div>
+<div class="quiz" id="q-l3_4"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You have a 20-minute YouTube video and want five 60-second TikTok clips with captions. Which tool is built for exactly this?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_4-1')">Suno — it creates short audio clips from long recordings</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_4-1')">NotebookLM — it can summarise video content</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l3_4-1')">Opus Clip — it automatically identifies the most engaging moments, clips them, adds captions, and reformats for short-form platforms</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_4-1')">ElevenLabs — it converts video audio to a different voice</button>
+</div><div class="quiz-feedback" id="fb-l3_4-1"></div></div></div>
+<button class="complete-btn" id="btn-l3_4" onclick="markDone('l3_4','m3',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L3.5 -->
+<div class="lesson" id="l3_5">
+<div class="lesson-head" onclick="toggleLesson('l3_5')">
+  <div class="lesson-num" id="num-l3_5">5</div>
+  <div class="lesson-title-wrap"><h3>Coding AI: You Don't Need to Know Code to Start</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>The barrier to building just dropped dramatically</h4>
+<p>You no longer need months of learning before you can build something real. AI coding tools have compressed the learning curve enormously — and for curious teenagers, this is a genuine opportunity.</p>
+<h5>Replit AI</h5>
+<p>A browser-based coding environment — nothing to install. The AI explains code, writes code from descriptions, debugs errors, and suggests improvements. One of the best places for absolute beginners because everything is in one place and AI help is right there when you get stuck.</p>
+<h5>GitHub Copilot</h5>
+<p>The professional-grade AI coding tool. As you type, Copilot suggests the next line — or entire functions — based on what you're trying to write. Used by millions of professional developers daily. <strong>Free for students with a verified school email address.</strong></p>
+<h5>ChatGPT and Claude for coding</h5>
+<p>Don't underestimate text AI for coding. Describe what you want to build and ask for the code. Paste code with a bug and ask it to find and explain the error. Ask it to walk through a piece of code line by line. For learning, this is extraordinary — a patient tutor available 24/7.</p>
+<div class="example"><div class="example-label">💻 What Beginners Have Built With AI</div><p>With AI help and Replit, complete beginners have created: simple websites, browser games, quiz apps, calculators, to-do list apps, basic chatbots, and automations. These aren't polished — but they're real working things. And building is how you learn.</p></div>
+<h5>No-code AI builders</h5>
+<p>Platforms like <strong>Lovable.dev</strong>, <strong>Bolt.new</strong>, and <strong>v0.dev</strong> let you describe the app you want in plain English and generate working code. These are impressive enough to build real things — not just for learning.</p>
+<div class="callout callout-sky"><strong>💡 Learning tip:</strong> Don't just copy AI-generated code — ask it to explain what every part does. "Write this function, then explain each line as if I've never coded before." Understanding code you didn't write is how you actually learn to code.</div>
+<div class="activity"><h4>🛠️ Module 3 Activity — Tool Showdown</h4><p>Pick a topic you genuinely know. Use ChatGPT, Perplexity, and Gemini to answer the same specific question about it. Write one paragraph comparing the three responses: What was different? Which did you trust most, and why? Which gave you something you could actually use?</p></div>
+<div class="quiz" id="q-l3_5"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You paste broken code into ChatGPT and it fixes it — but you still don't understand what was wrong. What should you do next?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_5-1')">Just use the fixed code — understanding is not necessary for results</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l3_5-1')">Follow up: "Now explain what was wrong and why your fix works, line by line, for someone who has never coded before." Understanding the fix is how you actually learn.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_5-1')">Ask a different AI — ChatGPT can't explain code clearly</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l3_5-1')">Google the error instead since AI code explanations aren't reliable</button>
+</div><div class="quiz-feedback" id="fb-l3_5-1"></div></div></div>
+<button class="complete-btn" id="btn-l3_5" onclick="markDone('l3_5','m3',5)">Mark Lesson Complete ✓</button>
+</div></div>
+</div><!-- end m3 -->
+<div class="section-break"><span>Module 4</span></div>
+<!-- MODULE 4 -->
+<div id="m4">
+<div class="module-header">
+  <div class="module-tag">⚖️ Module 4</div>
+  <h2>Ethical Use of AI</h2>
+  <p>This isn't the boring "rules" module. Ethics is about developing real judgement — the ability to make good decisions in situations where the answer isn't obvious. AI creates genuinely new challenges that even adults are still working through. Let's get ahead of it.</p>
+  <div class="module-outcomes"><h4>By the end of this module you will be able to:</h4><ul>
+    <li>Understand what AI bias is, where it comes from, and why it matters</li>
+    <li>Navigate academic integrity honestly and thoughtfully</li>
+    <li>Understand deepfakes and why they cause serious harm</li>
+    <li>Understand the basics of AI and copyright</li>
+    <li>Build your own personal AI ethics code</li>
+  </ul></div>
+</div>
+<div class="module-progress"><div class="mp-bar"><div class="mp-fill" id="fill-m4" style="width:0%"></div></div><span class="mp-text" id="ptext-m4">0 of 5 lessons done</span></div>
+
+<!-- L4.1 -->
+<div class="lesson" id="l4_1">
+<div class="lesson-head" onclick="toggleLesson('l4_1')">
+  <div class="lesson-num" id="num-l4_1">1</div>
+  <div class="lesson-title-wrap"><h3>AI Bias: When AI Reflects the Worst of Human History</h3><span>11 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>AI doesn't have opinions. But it can have prejudices.</h4>
+<p>AI learns from human-generated data. Human history contains centuries of discrimination, inequality, and prejudice. When AI trains on that data, it can learn and reproduce those patterns — even when nobody programmed it to be biased.</p>
+<div class="analogy"><div class="analogy-label">🪞 The Mirror Analogy</div><p>Think of AI as a mirror held up to humanity's recorded history. If that history contains bias — and it does — the mirror reflects it back. The AI isn't creating new prejudice; it's amplifying patterns that already existed in the data it was trained on.</p></div>
+<h5>Real examples — these actually happened</h5>
+<p><strong>Amazon's hiring tool (2018)</strong><br>Amazon built an AI to screen job applications, training it on 10 years of successful hires. Problem: most successful applicants over that decade were men. The AI learned maleness as a positive signal. It literally downgraded CVs from women. Amazon scrapped it.</p>
+<p><strong>Facial recognition and race</strong><br>Multiple studies found facial recognition AI performs significantly less accurately on darker skin tones, particularly on women of colour. In the US, people have been wrongly arrested because biased systems misidentified them. This has happened, not hypothetically.</p>
+<p><strong>Healthcare algorithms</strong><br>A US healthcare algorithm used spending as a proxy for health need. Because Black patients historically received less healthcare spending due to systemic inequalities, the algorithm rated them as less sick than they were — directing care resources away from those who needed them most.</p>
+<p><strong>Image generation bias</strong><br>Ask many image AI tools to generate "a doctor" or "a CEO." Notice what you get. Ask it to generate "a criminal." Notice that too. These tools have absorbed stereotypes from training data and reproduce them in outputs.</p>
+<h5>Why this matters when you use AI</h5>
+<p>Bias in AI isn't abstract — it has real consequences for real people. When you use AI in decisions affecting others, think critically about whether the output might reflect bias rather than truth.</p>
+<div class="callout callout-amber"><strong>⚠️ Critical thinking check:</strong> When AI produces output about people or groups, ask: Who might be misrepresented here? What assumptions is this making? Would I be comfortable if this affected someone I care about? Is this reflecting a stereotype rather than reality?</div>
+<div class="quiz" id="q-l4_1"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>A school uses AI to automatically grade essays. Research shows it scores writing styles associated with non-native English speakers consistently lower. What type of problem is this?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_1-1')">A technical glitch that needs a software patch</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_1-1')">Not a problem — AI is objective so the grades must be accurate</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l4_1-1')">AI bias — the model was likely trained predominantly on native English writing, so it learned to favour that style and systematically disadvantages students who write in other valid ways</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_1-1')">A copyright issue — AI shouldn't be reading student essays</button>
+</div><div class="quiz-feedback" id="fb-l4_1-1"></div></div></div>
+<button class="complete-btn" id="btn-l4_1" onclick="markDone('l4_1','m4',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L4.2 -->
+<div class="lesson" id="l4_2">
+<div class="lesson-head" onclick="toggleLesson('l4_2')">
+  <div class="lesson-num" id="num-l4_2">2</div>
+  <div class="lesson-title-wrap"><h3>AI and Academic Integrity — The Real Conversation</h3><span>10 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Let's have the honest version of this conversation</h4>
+<p>I'm not going to pretend you've never thought about using AI to do your homework. And I'm not giving you a lecture full of rules. Let's actually think it through — because the real reasons not to cheat are more interesting than "you'll get caught."</p>
+<h5>What you're actually robbing yourself of</h5>
+<p>When you ask AI to write your essay, you're not just risking getting caught. You're skipping the process that builds the skill. The struggle of expressing a complex idea in your own words — that struggle <em>is</em> the learning. The friction is the point. Removing it doesn't give you a shortcut to the skill. It removes the opportunity to develop it.</p>
+<p>Think of it this way: if AI did all your maths homework, you'd still fail the maths exam. The homework wasn't about the answers — it was about practising the thinking. Writing works exactly the same way.</p>
+<h5>The spectrum — where does your use actually fall?</h5>
+<div class="callout callout-lime"><strong>✅ Clearly fine:</strong> Using AI to understand a concept you're confused about · Getting feedback on your draft · Asking it to explain a marking criterion · Brainstorming ideas you then develop yourself · Checking your grammar</div>
+<div class="callout callout-amber"><strong>🟡 Grey area — check your school's policy:</strong> Using AI to create a first draft that you substantially rewrite · Using AI to research a topic (with critical evaluation) · Having AI help structure your argument while you write it</div>
+<div class="callout callout-rose"><strong>🚫 Clearly wrong:</strong> Submitting AI-generated work as your own without disclosure · Paying for AI-written essays · Using AI in exams where it is not permitted · Claiming AI's ideas as your own intellectual contribution</div>
+<h5>The detection question</h5>
+<p>Schools use AI detection tools. They're imperfect — they have false positive rates and sometimes flag human writing incorrectly. But they're improving. More importantly, experienced teachers can often spot AI writing by style alone — it tends to be generic, balanced, and lacking the specific examples and personal perspective that human writing has. Your teachers know your voice.</p>
+<div class="quiz" id="q-l4_2"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Your essay is on climate change. You use ChatGPT to generate 10 potential arguments, pick the 3 that resonate with you, research them yourself, and write the entire essay in your own words. Is this use of AI problematic?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_2-1')">Yes — any AI use in coursework is automatically academic dishonesty</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l4_2-1')">Generally no — using AI as a brainstorming tool and then doing the research and writing yourself is typically in the "clearly fine" zone. Always check your specific school's policy, but this is a legitimate use of AI as a thinking aid.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_2-1')">Only if you inform the teacher beforehand</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_2-1')">Yes — the ideas originated from AI so the essay is not really yours</button>
+</div><div class="quiz-feedback" id="fb-l4_2-1"></div></div></div>
+<button class="complete-btn" id="btn-l4_2" onclick="markDone('l4_2','m4',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L4.3 -->
+<div class="lesson" id="l4_3">
+<div class="lesson-head" onclick="toggleLesson('l4_3')">
+  <div class="lesson-num" id="num-l4_3">3</div>
+  <div class="lesson-title-wrap"><h3>Deepfakes and Synthetic Media — Why This Is Serious</h3><span>10 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>When seeing is no longer believing</h4>
+<p>A <span class="key-term">deepfake</span> is AI-generated media — video, audio, or images — that realistically depicts a real person saying or doing something they never actually said or did. Without specialist detection tools, it can be very difficult to identify a high-quality deepfake from real footage.</p>
+<h5>The real harms — concrete examples</h5>
+<p><strong>Non-consensual intimate imagery (NCII):</strong> AI-generated explicit imagery using a real person's face without consent is a form of sexual abuse. It causes severe psychological harm. It is illegal in the UK under the Online Safety Act 2023. If you ever encounter this, report it. If you're ever a victim, it is not your fault and support is available.</p>
+<p><strong>Political misinformation:</strong> Deepfake videos of politicians saying things they never said have spread during elections worldwide. When realistic fake video of a leader can be created in minutes, the damage to public trust in media and democracy is serious.</p>
+<p><strong>Fraud:</strong> In 2024, a finance worker in Hong Kong was tricked into transferring £20 million after a video call with what appeared to be the company's CFO. The entire video call — including multiple "colleagues" — was AI-generated. The deepfake was convincing enough to fool a professional in a real business situation.</p>
+<p><strong>Bullying:</strong> Deepfake technology is being used to bully teenagers — generating fake images or videos of classmates and sharing them. The psychological harm is severe and lasting.</p>
+<h5>How to spot a deepfake</h5>
+<ul><li>Unnatural blinking — or no blinking at all</li><li>Edges of the face, especially hair and jawline, look slightly inconsistent</li><li>Lighting on the face doesn't match the background</li><li>Audio that doesn't quite sync with mouth movement</li><li>Skin that looks unusually smooth or textured strangely</li><li>Background details that shift or distort near the edges of the face</li></ul>
+<p>Use tools like Google's About This Image, InVID, or Sensity AI to check suspicious media.</p>
+<div class="callout callout-rose"><strong>🚨 Non-negotiable:</strong> Never create, share, or engage with synthetic media depicting a real person without their explicit consent — especially in any sexual, violent, or misleading context. Full stop.</div>
+<div class="quiz" id="q-l4_3"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>A classmate shows you a funny video of a celebrity saying something ridiculous. It looks completely real. What should you do before sharing it?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_3-1')">Share it — it's clearly a joke and everyone will know it's fake</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_3-1')">Check if it has lots of views — high view counts indicate it is real</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l4_3-1')">Verify it first — search for the original source, check with Google's About This Image, and look for deepfake signs. If you cannot verify it, do not share it. Even "funny" deepfakes can cause real harm to real people.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_3-1')">Sharing a fake video isn't harmful as long as the content is funny rather than malicious</button>
+</div><div class="quiz-feedback" id="fb-l4_3-1"></div></div></div>
+<button class="complete-btn" id="btn-l4_3" onclick="markDone('l4_3','m4',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L4.4 -->
+<div class="lesson" id="l4_4">
+<div class="lesson-head" onclick="toggleLesson('l4_4')">
+  <div class="lesson-num" id="num-l4_4">4</div>
+  <div class="lesson-title-wrap"><h3>AI and Copyright — Who Owns What?</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Copyright in the age of AI is genuinely complicated</h4>
+<p>Copyright law was written before AI existed. Courts and lawmakers are still figuring out how it applies. Here is what we currently know.</p>
+<h5>The training data debate</h5>
+<p>Large AI models trained on enormous amounts of text, images, and content from the internet — much of which was created by human artists, writers, and musicians who never agreed to have their work used for AI training. Multiple lawsuits are ongoing from major news organisations, artists, and authors. This is a genuine ethical issue: if an image tool learned from millions of artists' work without compensation, is it fair to use it commercially?</p>
+<h5>Who owns AI-generated content?</h5>
+<p><strong>Fully AI-generated work with no human creative input</strong> — generally not copyrightable. Copyright protects human creativity, and courts have consistently ruled that purely AI-generated output has no human author to protect.<br><strong>AI-assisted work with significant human creative choices</strong> — more complex. If you wrote a detailed prompt, selected from outputs, refined and edited with creative judgement, you may have a copyright claim on the final work.<br><strong>Platform terms vary significantly</strong> — some tools claim a licence to your outputs; others give full commercial rights. <strong>Always read the terms before commercial use.</strong></p>
+<h5>Practical rules</h5>
+<ul><li>Personal use and school projects — copyright is generally not a concern</li><li>Commercial use — use tools with clear commercial licences (Adobe Firefly, Canva Pro output)</li><li>Never claim AI-generated work is your entirely original human creation to a client, publisher, or competition without disclosure</li><li>Music is the most legally contested area right now — be especially careful</li></ul>
+<div class="quiz" id="q-l4_4"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You want to use an AI-generated image as cover art for a product you're selling. What should you do first?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_4-1')">Just use it — AI-generated images are always free for commercial use</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l4_4-1')">Read the terms of service of the specific tool you used. Some grant commercial rights (like Adobe Firefly), others restrict commercial use on free tiers, and policies vary significantly between platforms.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_4-1')">AI images have no copyright so there are no rules about using them</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_4-1')">You automatically own full copyright the moment you download the image</button>
+</div><div class="quiz-feedback" id="fb-l4_4-1"></div></div></div>
+<button class="complete-btn" id="btn-l4_4" onclick="markDone('l4_4','m4',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<!-- L4.5 -->
+<div class="lesson" id="l4_5">
+<div class="lesson-head" onclick="toggleLesson('l4_5')">
+  <div class="lesson-num" id="num-l4_5">5</div>
+  <div class="lesson-title-wrap"><h3>Building Your Personal AI Ethics Code</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Rules vs judgement</h4>
+<p>Rules are useful but they can't cover every situation. The goal of ethics isn't to memorise a list of what's allowed — it's to develop the judgement to make good decisions in situations no rulebook anticipated. AI moves so fast that there will always be new situations nobody has thought through yet. That's exactly when you need good judgement.</p>
+<h5>A five-question framework for any AI decision</h5>
+<ol>
+  <li><strong>Transparency:</strong> Am I being honest about what this is? If someone thinks this is human-made when it isn't, is that deceptive?</li>
+  <li><strong>Consent:</strong> If this involves another person — their voice, face, data, or work — have they given permission?</li>
+  <li><strong>Harm:</strong> Could this hurt someone's reputation, safety, wellbeing, or career?</li>
+  <li><strong>Fairness:</strong> Am I using AI in a way that gives me an unfair advantage over others who don't have the same access?</li>
+  <li><strong>Accountability:</strong> If this goes wrong, am I willing to take responsibility for it?</li>
+</ol>
+<p>If any of these questions makes you uncomfortable, pause before proceeding.</p>
+<div class="callout callout-teal"><strong>The front page test:</strong> Imagine your AI use was described on the front page of a newspaper or appeared on social media with your name attached. Would you be proud of it, or embarrassed? This simple question catches a surprising number of issues before they become problems.</div>
+<div class="activity"><h4>✍️ Module 4 Activity — Your Personal AI Ethics Code</h4><p>Write your own 5-rule personal AI ethics code. Make them specific, personal rules you genuinely commit to — not copied from a policy document. Think about your school life, creative work, social media, and future career. Share them with someone and discuss: where did you disagree with each other, and why?</p></div>
+<div class="reflection"><h4>💭 Reflection</h4><p>Think of a situation — real or hypothetical — where you'd be tempted to use AI in a way that feels ethically grey. Walk through the five questions above. What do you conclude? Does the framework change your thinking?</p><textarea placeholder="Write your reflection here..."></textarea></div>
+<div class="quiz" id="q-l4_5"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Your friend uses AI to write all their social media captions and never tells their followers, who believe it's their authentic voice. Which ethical principle is most directly at stake?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_5-1')">Fairness — other creators without AI are at a disadvantage</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l4_5-1')">Transparency — followers believe they are engaging with an authentic human voice when they aren't. While not illegal, this involves a deception that many would find ethically problematic, especially if the account earns money on the basis of that supposed authenticity.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_5-1')">Consent — the AI hasn't agreed to be used this way</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l4_5-1')">Accountability — there's no way to trace who actually wrote the content</button>
+</div><div class="quiz-feedback" id="fb-l4_5-1"></div></div></div>
+<button class="complete-btn" id="btn-l4_5" onclick="markDone('l4_5','m4',5)">Mark Lesson Complete ✓</button>
+</div></div>
+</div><!-- end m4 -->
+<div class="section-break"><span>Module 5</span></div>
+<!-- MODULE 5 -->
+<div id="m5">
+<div class="module-header">
+  <div class="module-tag">🔒 Module 5</div>
+  <h2>Staying Safe Online</h2>
+  <p>AI has made the online world more powerful — and more dangerous. Scams are more convincing than ever. Misinformation spreads faster. Your data is more valuable. This module gives you the specific, practical knowledge to protect yourself.</p>
+  <div class="module-outcomes"><h4>By the end of this module you will be able to:</h4><ul>
+    <li>Recognise AI-powered scams and phishing attempts</li>
+    <li>Know exactly what information never to share with AI tools</li>
+    <li>Fact-check AI outputs and spot misinformation</li>
+    <li>Understand and manage your digital footprint</li>
+    <li>Maintain healthy AI habits and avoid dependency</li>
+  </ul></div>
+</div>
+<div class="module-progress"><div class="mp-bar"><div class="mp-fill" id="fill-m5" style="width:0%"></div></div><span class="mp-text" id="ptext-m5">0 of 5 lessons done</span></div>
+
+<div class="lesson" id="l5_1">
+<div class="lesson-head" onclick="toggleLesson('l5_1')">
+  <div class="lesson-num" id="num-l5_1">1</div>
+  <div class="lesson-title-wrap"><h3>AI-Powered Scams — What They Look Like Now</h3><span>10 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Scams got smarter</h4>
+<p>The old tells — bad spelling, awkward phrasing, obvious grammar errors — are largely gone. AI writes perfectly convincing phishing emails, fake text messages, and even fake voice calls in seconds. The Nigerian prince email was easy to spot. Today's scams are not.</p>
+<h5>AI phishing emails</h5>
+<p>Scammers now use AI to write perfect, personalised messages that reference your name, your bank, your recent activity, or information scraped from your public social media. They include correct logos, plausible details, and urgent language — all generated in seconds.</p>
+<div class="example"><div class="example-label">📧 How an AI-Generated Phishing Email Works</div><p>Subject: "Action Required: Unusual activity on your account"<br><br>The email uses your first name, names your bank correctly, describes a "suspicious login" with a plausible location and time, includes the correct logo, and asks you to verify via a link. The link goes to a near-perfect fake of your bank's website.<br><br><strong>The tells:</strong> The sender address is slightly off. The link URL doesn't match the real bank domain. There's urgency pressure ("act within 24 hours"). Your real bank would never ask for your full password by email.</p></div>
+<h5>AI voice cloning scams</h5>
+<p>Scammers clone someone's voice from a short audio clip — even from a TikTok or Instagram story — and call relatives pretending to be that person in an emergency. "Mum, I've been arrested, please send money." The voice sounds exactly right. This has caused real financial harm to real families.</p>
+<p><strong>The defence:</strong> Establish a family safe word that only your immediate family knows. If you ever receive an urgent call from a family member asking for money or help, ask for the safe word before doing anything at all.</p>
+<h5>Signs of an AI-generated scam</h5>
+<ul><li>Urgency and pressure — "act within 24 hours or your account closes"</li><li>Requests for money, gift cards, or bank details</li><li>Unusual sender address or phone number</li><li>Links that don't match the official website domain</li><li>Requests to keep the conversation secret</li><li>Something that feels slightly off even if you can't pinpoint it</li></ul>
+<div class="callout callout-rose"><strong>🚨 Golden rule:</strong> Legitimate banks, police, schools, and government agencies will never ask for your password, PIN, gift card codes, or money via text, email, or unexpected phone call. Ever. If in doubt, hang up and call the organisation directly using a number from their official website.</div>
+<div class="quiz" id="q-l5_1"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You receive a perfectly written text from "your bank" saying suspicious activity requires you to click a link and verify your details within 2 hours or your account will be frozen. What do you do?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_1-1')">Click the link — the perfect writing proves it's legitimate</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_1-1')">Reply to the text asking if it's real</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l5_1-1')">Do not click the link. Go directly to your bank's official app or website by typing the address yourself, or call the number on the back of your bank card and ask if there's a genuine issue.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_1-1')">Forward it to a friend to check if they think it's a scam</button>
+</div><div class="quiz-feedback" id="fb-l5_1-1"></div></div></div>
+<button class="complete-btn" id="btn-l5_1" onclick="markDone('l5_1','m5',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l5_2">
+<div class="lesson-head" onclick="toggleLesson('l5_2')">
+  <div class="lesson-num" id="num-l5_2">2</div>
+  <div class="lesson-title-wrap"><h3>What Never to Share With AI Tools</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>AI chatbots are not private conversations</h4>
+<p>When you type something into ChatGPT, Claude, or Gemini, that text may be stored on company servers and used to improve their models. Even with privacy controls in place, data breaches happen. Behave accordingly.</p>
+<h5>What to never type into an AI chatbot</h5>
+<ul><li><strong>Passwords or PINs</strong> — never, under any circumstances</li>
+<li><strong>Full name + address + date of birth together</strong> — this combination is used for identity verification</li>
+<li><strong>National Insurance number, passport or ID details</strong></li>
+<li><strong>Bank account or card numbers</strong></li>
+<li><strong>Photos of yourself or family in image-enabled AI tools</strong> — without understanding the tool's data policy</li>
+<li><strong>Sensitive details about third parties</strong> — their medical information, private messages, personal problems</li>
+<li><strong>Your school or employer's confidential information</strong></li>
+<li><strong>Your exact home address combined with your routine</strong></li></ul>
+<h5>How to check and adjust privacy settings</h5>
+<p><strong>ChatGPT:</strong> Settings → Data Controls → turn off "Improve the model for everyone" to prevent your conversations being used for training. Delete chat history here too.<br><strong>Most AI tools:</strong> Look for settings labelled "data sharing," "model improvement," "chat history," or "privacy." Opt out of data training wherever the option exists.</p>
+<div class="callout callout-teal"><strong>💡 A practical rule:</strong> Before typing anything into an AI tool, ask yourself: "Would I be comfortable if this appeared on a billboard?" If not — don't type it.</div>
+<div class="quiz" id="q-l5_2"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>A friend pastes a family member's full name, home address, and medical condition into ChatGPT to help draft a complaint letter. What are the risks?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_2-1')">No risk — ChatGPT immediately deletes all conversations</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l5_2-1')">Real risks: personal and medical data could be stored on OpenAI's servers, potentially used for model training, and could be exposed in a data breach. The family member should be informed and their consent obtained before sharing their personal data with any third-party service.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_2-1')">Only a risk if they forget to delete the conversation afterwards</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_2-1')">Only a risk on the free tier — paid users have full data protection</button>
+</div><div class="quiz-feedback" id="fb-l5_2-1"></div></div></div>
+<button class="complete-btn" id="btn-l5_2" onclick="markDone('l5_2','m5',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l5_3">
+<div class="lesson-head" onclick="toggleLesson('l5_3')">
+  <div class="lesson-num" id="num-l5_3">3</div>
+  <div class="lesson-title-wrap"><h3>Spotting Misinformation and Fact-Checking AI Outputs</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>The misinformation landscape just got harder</h4>
+<p>AI makes it faster, cheaper, and more convincing to create misinformation. A single person with AI tools can generate realistic-looking fake news articles, fabricated quotes attributed to real people, AI-generated images of events that never happened, and deepfake video. Volume and quality of fake content are both rising rapidly.</p>
+<h5>How to fact-check anything — a practical process</h5>
+<ol><li><strong>Pause before sharing.</strong> The impulse to immediately share something outrageous is exactly what misinformation relies on.</li>
+<li><strong>Find the original source.</strong> Who published this first? Is it a credible outlet? Can you find the original?</li>
+<li><strong>Search for corroboration.</strong> Are other credible, independent sources reporting the same thing? If only one site is covering a major story, be suspicious.</li>
+<li><strong>Use fact-checking sites:</strong> Full Fact (UK), Snopes, AFP Fact Check, BBC Reality Check. Search: [the claim] + "fact check".</li>
+<li><strong>Reverse image search.</strong> Right-click any suspicious image and select "Search image" to see if it's been used elsewhere, in a different context, or on a different date.</li>
+<li><strong>Check the date.</strong> Old content is constantly reshared as if it's new. The original publication date matters enormously.</li></ol>
+<h5>Fact-checking AI outputs specifically</h5>
+<p>When AI gives you a statistic, quote, or specific claim, treat it as unverified until you've checked it yourself. Especially watch for:</p>
+<ul><li>Specific statistics ("Studies show 73% of teenagers...") — find the actual study</li>
+<li>Quotes attributed to real people — verify they actually said it</li>
+<li>Medical or scientific claims — check from an authoritative source</li>
+<li>Legal information — laws vary by country and change frequently; AI often gets this wrong</li>
+<li>Historical dates and events — AI makes factual errors about history more often than you'd expect</li></ul>
+<div class="callout callout-amber"><strong>⚠️ The confidence trap:</strong> AI sounds equally confident whether it's 100% right or completely wrong. Confident tone is not evidence of accuracy. This is the single biggest trap people fall into with AI — mistaking fluency for truth.</div>
+<div class="quiz" id="q-l5_3"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>ChatGPT tells you a specific scientist said a specific quote in a 2019 interview. You want to use it in a school essay. What should you do?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_3-1')">Use it — ChatGPT is well-trained and wouldn't fabricate a specific attributed quote</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_3-1')">Ask ChatGPT if it is certain — if it says yes, use it</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l5_3-1')">Find the original 2019 interview yourself and verify the quote directly before using it. If you cannot find the original source, do not use the quote — AI frequently fabricates specific citations and attributions confidently.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_3-1')">Add a footnote citing "ChatGPT" as the source — that covers you</button>
+</div><div class="quiz-feedback" id="fb-l5_3-1"></div></div></div>
+<button class="complete-btn" id="btn-l5_3" onclick="markDone('l5_3','m5',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l5_4">
+<div class="lesson-head" onclick="toggleLesson('l5_4')">
+  <div class="lesson-num" id="num-l5_4">4</div>
+  <div class="lesson-title-wrap"><h3>Your Digital Footprint and AI Data</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Every click is data</h4>
+<p>Your <span class="key-term">digital footprint</span> is the trail of data you leave behind as you use the internet — websites visited, searches made, purchases, likes, watch time, scroll behaviour, location, and much more. AI makes the analysis of this data more powerful than ever. Patterns that used to be invisible become meaningful to ML models.</p>
+<h5>What AI companies know about you</h5>
+<p>When you use free AI tools, you are partly paying with your data. Your conversations train future models. Your usage patterns inform product development. Your demographic data helps target advertising. This is the business model of most free tech products. It isn't necessarily sinister — but you should know it's happening.</p>
+<h5>Practical ways to protect your privacy</h5>
+<ul><li>Use incognito/private mode for sensitive searches</li>
+<li>Regularly review and revoke app permissions — camera, microphone, location</li>
+<li>Use a separate email address for AI tool sign-ups rather than your main email</li>
+<li>Turn off data training contributions in ChatGPT, Gemini, and other tools where the option exists</li>
+<li>Delete AI conversation history regularly</li>
+<li>Be thoughtful about what you post publicly — it can be scraped into future training datasets</li></ul>
+<div class="callout callout-sky"><strong>💡 Your data has real value.</strong> Companies pay billions for training data. When you use AI tools for free, your conversations and data have genuine monetary value — that is part of the exchange you're participating in. Knowing this changes how you think about what you share.</div>
+<div class="quiz" id="q-l5_4"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Why is it worth turning off "model improvement" data sharing in ChatGPT settings?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_4-1')">It makes ChatGPT faster and more responsive</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_4-1')">It prevents OpenAI from knowing you use the service</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l5_4-1')">It prevents your conversation content from being used to train future model versions — important if you ever share anything sensitive, personal, or confidential in your chats</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_4-1')">It is required for GDPR compliance and has no other practical effect</button>
+</div><div class="quiz-feedback" id="fb-l5_4-1"></div></div></div>
+<button class="complete-btn" id="btn-l5_4" onclick="markDone('l5_4','m5',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l5_5">
+<div class="lesson-head" onclick="toggleLesson('l5_5')">
+  <div class="lesson-num" id="num-l5_5">5</div>
+  <div class="lesson-title-wrap"><h3>Healthy AI Habits — Knowing When Not to Use It</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>More is not always better</h4>
+<p>The goal of this course isn't to make you use AI constantly. It's to make you a thoughtful, intentional user who knows when AI adds value — and when it doesn't. That second part is just as important.</p>
+<h5>Signs you might be over-relying on AI</h5>
+<ul><li>You can't start any piece of writing without asking AI for an outline first</li>
+<li>You feel anxious making a decision without checking with AI first</li>
+<li>You've stopped Googling things yourself and just ask AI everything</li>
+<li>You struggle to express your own opinion without AI framing it first</li>
+<li>Your creative work has started to sound less like you</li></ul>
+<h5>What AI is genuinely worse at than humans</h5>
+<ul><li><strong>Truly original ideas</strong> — AI recombines existing patterns. The genuinely new comes from human experience and intuition</li>
+<li><strong>Emotional intelligence</strong> — AI simulates empathy but doesn't feel or understand it</li>
+<li><strong>Moral judgement in novel situations</strong> — AI applies patterns; humans weigh competing values in context</li>
+<li><strong>Understanding your full situation</strong> — AI knows only what you tell it; your own judgement knows your entire context</li></ul>
+<h5>Practical balance strategies</h5>
+<p><strong>AI-free draft first:</strong> Write your first draft of anything — essay, caption, plan — without AI. Then use AI to refine it. This keeps your voice, your ideas, and your thinking muscles active.</p>
+<p><strong>Schedule AI-off time:</strong> Periods where you solve problems, create, and think without AI assistance. Just as physical exercise maintains physical strength, intellectual struggle maintains cognitive strength. Use both.</p>
+<div class="activity"><h4>🔒 Module 5 Activity — Privacy Audit</h4><p>Spend 20 minutes auditing the AI tools you use: (1) Check privacy and data settings in ChatGPT, Gemini, and any other AI tool you have an account with. (2) Turn off data training contributions where the option exists. (3) Delete old conversations you wouldn't want stored. (4) Write down three things about your own data that surprised you.</p></div>
+<div class="quiz" id="q-l5_5"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Your friend says "I don't need to learn to write — AI will always write for me." What's the strongest argument against this?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_5-1')">AI might not always be available or affordable</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_5-1')">Schools will ban AI so they'll need the skill for exams</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l5_5-1')">Writing is thinking made visible — learning to write develops your ability to reason clearly, structure arguments, and communicate your actual ideas. Outsourcing that process entirely means outsourcing the development of those cognitive skills. The output might exist but the thinking capacity never grows.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l5_5-1')">AI writing is always obvious and will get them caught</button>
+</div><div class="quiz-feedback" id="fb-l5_5-1"></div></div></div>
+<button class="complete-btn" id="btn-l5_5" onclick="markDone('l5_5','m5',5)">Mark Lesson Complete ✓</button>
+</div></div>
+</div><!-- end m5 -->
+<div class="section-break"><span>Module 6</span></div>
+<!-- MODULE 6 -->
+<div id="m6">
+<div class="module-header">
+  <div class="module-tag">🎨 Module 6</div>
+  <h2>AI for Graphic Design</h2>
+  <p>You don't need a design degree, expensive software, or years of practice to create professional-looking visuals anymore. AI has genuinely democratised design. In this module you'll learn the tools and techniques that let you create well above your weight as a visual creator.</p>
+  <div class="module-outcomes"><h4>By the end of this module you will be able to:</h4><ul>
+    <li>Use Canva's AI tools to create professional-grade designs</li>
+    <li>Write image prompts that consistently produce great results</li>
+    <li>Design a logo, social media kit, and branded content with AI</li>
+    <li>Use Adobe Firefly's generative fill to edit photos</li>
+    <li>Select colour palettes and typography using AI tools</li>
+  </ul></div>
+</div>
+<div class="module-progress"><div class="mp-bar"><div class="mp-fill" id="fill-m6" style="width:0%"></div></div><span class="mp-text" id="ptext-m6">0 of 5 lessons done</span></div>
+
+<div class="lesson" id="l6_1">
+<div class="lesson-head" onclick="toggleLesson('l6_1')">
+  <div class="lesson-num" id="num-l6_1">1</div>
+  <div class="lesson-title-wrap"><h3>Canva AI — A Full Walkthrough of Magic Studio</h3><span>11 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Canva went from design tool to AI design platform</h4>
+<p>Canva has been adding AI features at pace and is now one of the most powerful free design tools available, especially for beginners. Here's what you can do with Magic Studio — Canva's suite of AI tools.</p>
+<h5>Magic Media — Text to Image</h5>
+<p>Type a description and Canva generates an image in multiple styles — Photo, Illustration, Watercolour, 3D, Neon, Film Noir, and more. The style setting changes the output dramatically even with the same prompt, so experimenting is always worthwhile. The more visual detail you provide, the more control you have over the result.</p>
+<div class="prompt-box"><span class="label">STRONG CANVA IMAGE PROMPT</span>A confident young Black woman with braided hair, wearing an orange blazer, standing in a bright modern office with indoor plants, warm natural window lighting, professional photography style, empowering and positive mood</div>
+<h5>Magic Write — AI Text Generator</h5>
+<p>Built directly into Canva, Magic Write generates headlines, captions, body copy, social media posts, and presentation talking points without leaving your design. Hugely useful for filling placeholder text with something relevant rather than switching back and forth between tools.</p>
+<h5>Background Remover</h5>
+<p>Click one button and Canva's AI removes the background from any photo. What used to take 20 minutes in Photoshop now takes 3 seconds. Essential for product photography, profile pictures, stickers, and clean branded assets.</p>
+<h5>Magic Eraser and Magic Edit</h5>
+<p><strong>Magic Eraser</strong> — paint over any object in a photo and it disappears, with the background filled intelligently. <strong>Magic Edit</strong> — select a region and describe what you want to replace it with: "change the background to a tropical beach," "replace the jacket with a red leather one." These are professional editing capabilities that previously required Photoshop expertise.</p>
+<h5>Magic Resize</h5>
+<p>Design once for one platform, then let Canva AI automatically reformat your design for Instagram posts, Stories, TikTok, Twitter, YouTube, LinkedIn, and more. It repositions elements to work in each format. For anyone posting across multiple platforms, this alone saves hours every week.</p>
+<h5>Presentation AI</h5>
+<p>Type a topic and Canva generates a full slide deck with content, layout, and design. Use this as a starting point only — always personalise, add your own knowledge, and verify that information is accurate before presenting or sharing.</p>
+<div class="callout callout-teal"><strong>💡 Pro workflow:</strong> Use ChatGPT with RTFF prompting to write your full presentation content first with exactly the structure you want. Then paste that content into Canva, apply a template, and use Magic Media to generate visuals for each slide. Best of both tools, fastest possible result.</div>
+<div class="quiz" id="q-l6_1"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You've designed a social media post at 1080×1080px for Instagram. You now need versions for Instagram Stories (9:16), Twitter (16:9), and LinkedIn. Which Canva AI feature handles this automatically?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_1-1')">Magic Write — it rewrites the content to suit each platform's audience</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_1-1')">Background Remover — it removes backgrounds to make resizing easier</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l6_1-1')">Magic Resize — it automatically reformats the design for multiple platform dimensions, repositioning elements to work at each size</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_1-1')">Magic Media — it generates new images for each platform size</button>
+</div><div class="quiz-feedback" id="fb-l6_1-1"></div></div></div>
+<button class="complete-btn" id="btn-l6_1" onclick="markDone('l6_1','m6',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l6_2">
+<div class="lesson-head" onclick="toggleLesson('l6_2')">
+  <div class="lesson-num" id="num-l6_2">2</div>
+  <div class="lesson-title-wrap"><h3>Writing Image Prompts That Actually Work</h3><span>10 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Image prompting is a skill in itself</h4>
+<p>Getting great results from image AI requires describing what you see in your head in a way the model can interpret. This is genuinely learnable — and once you have it, your results improve dramatically.</p>
+<div class="callout callout-violet"><strong>The image prompt formula:</strong><br>[Subject] + [Action/Pose] + [Setting] + [Lighting] + [Style/Medium] + [Mood] + [Technical details]</div>
+<h5>Breaking down each element</h5>
+<p><strong>Subject:</strong> Be specific. "A woman" is weak. "A teenage girl with natural afro hair, wearing oversized vintage denim and clean white trainers" gives the model something real to work with.</p>
+<p><strong>Setting:</strong> "In a coffee shop" vs "in a cosy independent London coffee shop with exposed brick walls, warm amber lighting, steam rising from a cup, blurred background activity." The difference is enormous.</p>
+<p><strong>Lighting:</strong> This single element changes mood completely. Options: golden hour, overcast, neon glow, dramatic side lighting, soft diffused light, silhouette, candlelight, backlit, studio flash.</p>
+<p><strong>Style/Medium:</strong> Realistic photography, oil painting, watercolour, digital illustration, comic book style, anime, 3D render, Polaroid aesthetic, film noir, cyberpunk, Afrofuturist.</p>
+<p><strong>Mood:</strong> Peaceful, melancholy, energetic, mysterious, joyful, tense, nostalgic, ethereal, bold, intimate.</p>
+<p><strong>Technical:</strong> "Shot on 35mm film," "shallow depth of field," "wide-angle lens," "bird's eye view," "extreme close-up," "bokeh background."</p>
+<div class="example"><div class="example-label">🔄 Weak to Strong Transformation</div>
+<p><strong>Weak:</strong> "A picture of a city at night"</p>
+<p><strong>Strong:</strong> "Lagos skyline at midnight, warm orange street lights reflecting on rain-wet streets, a lone street food vendor with a glowing cart in the foreground, neon signs in Yoruba and English, dramatic wide-angle shot, photorealistic, cinematic, slight atmospheric fog adding depth, vibrant yet mysterious mood"</p></div>
+<h5>What to avoid in image prompts</h5>
+<ul><li>Overly abstract concepts — translate emotions into concrete visual elements</li>
+<li>Contradictory instructions — "dark and bright simultaneously" confuses the model</li>
+<li>Too many competing subjects — focus on one main subject</li>
+<li>Real people's names — can produce inaccurate or problematic results</li></ul>
+<div class="quiz" id="q-l6_2"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You want a mysterious, atmospheric book cover image. Which prompt element will have the greatest impact on achieving that specific mood?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_2-1')">Subject — describing the main character in maximum detail</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_2-1')">Technical details — specifying exact camera settings and lens type</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l6_2-1')">Lighting and mood combined — "dim candlelight, deep shadows, swirling fog, muted desaturated palette, ominous and mysterious atmosphere" shape mood more powerfully than almost any other element</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_2-1')">Action — what the character is doing determines the emotional tone</button>
+</div><div class="quiz-feedback" id="fb-l6_2-1"></div></div></div>
+<button class="complete-btn" id="btn-l6_2" onclick="markDone('l6_2','m6',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l6_3">
+<div class="lesson-head" onclick="toggleLesson('l6_3')">
+  <div class="lesson-num" id="num-l6_3">3</div>
+  <div class="lesson-title-wrap"><h3>Designing a Logo and Brand Identity with AI</h3><span>10 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>A professional brand identity in an afternoon</h4>
+<p>A logo, colour palette, typography set, and social media kit used to cost hundreds or thousands of pounds. With AI tools, you can create something genuinely good in an afternoon. Here's the workflow.</p>
+<h5>Step 1 — Define your brand before touching any tool</h5>
+<p>The biggest mistake is jumping straight into logo generation without clarity. Answer these first: What is the brand name and what does it do? Who is the audience? What three adjectives describe the brand's personality? What brands do you admire aesthetically as reference points?</p>
+<h5>Step 2 — Generate logo concepts with Ideogram</h5>
+<p>Ideogram is currently the best AI tool specifically for logos because it handles text-within-images reliably — something most image AI historically fails at, producing garbled or misspelled text. Describe your logo with specificity about style, colours, and the exact text that must appear.</p>
+<div class="prompt-box"><span class="label">LOGO PROMPT EXAMPLE</span>A minimalist logo for a brand called "Spark" — a youth tech education company. The word "Spark" in a modern clean sans-serif font. A small lightning bolt icon, simple and geometric, not cartoonish. Colour palette: deep navy and electric yellow. White background. Professional, inspiring. No gradients or drop shadows.</div>
+<p>Generate multiple versions, pick the direction you prefer, then refine further in Canva.</p>
+<h5>Step 3 — Colour palette with Coolors AI</h5>
+<p>Go to coolors.co and describe your brand's mood and personality. It generates harmonious palettes. You can also upload your logo and it extracts a palette from it. Aim for: 1 primary, 1 secondary, 1 accent, and 2 neutrals (a near-black and a near-white). Maximum five colours — brand consistency requires restraint.</p>
+<h5>Step 4 — Typography with FontJoy</h5>
+<p>fontjoy.com uses ML to pair complementary fonts. Generally: one display font with personality for headlines + one clean, readable body font. The contrast between the two should be intentional — either very similar for a refined look, or very different for energy and interest.</p>
+<h5>Step 5 — Build the social media kit in Canva</h5>
+<p>With your logo, colours, and fonts defined, create Canva templates for: profile picture, Instagram/TikTok post, Instagram Story, YouTube thumbnail. Save them to your Canva Brand Kit so every future design applies the same colours and fonts automatically.</p>
+<div class="quiz" id="q-l6_3"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Why is Ideogram specifically better than most general image AI tools for logo design?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_3-1')">It produces more colourful and vibrant images than other tools</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l6_3-1')">It handles text-within-images reliably — most image AI produces garbled, misspelled, or distorted text, making logos unusable. Ideogram was specifically optimised to render text accurately.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_3-1')">It is free while all other logo tools require payment</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_3-1')">It automatically registers your logo design as a trademark</button>
+</div><div class="quiz-feedback" id="fb-l6_3-1"></div></div></div>
+<button class="complete-btn" id="btn-l6_3" onclick="markDone('l6_3','m6',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l6_4">
+<div class="lesson-head" onclick="toggleLesson('l6_4')">
+  <div class="lesson-num" id="num-l6_4">4</div>
+  <div class="lesson-title-wrap"><h3>Adobe Firefly — Generative Fill and Photo Editing</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>The most powerful free photo editing tool available right now</h4>
+<p>Adobe Firefly is accessible free at firefly.adobe.com and the generative fill feature is genuinely extraordinary. No Photoshop experience required for the web version.</p>
+<h5>Generative Fill — what it does</h5>
+<p>Select any area of an image, describe what you want there instead, and the AI fills it in seamlessly — matching the lighting, perspective, shadows, and style of the surrounding image. This is called <span class="key-term">inpainting</span> and it is remarkable in practice.</p>
+<div class="example"><div class="example-label">🖼️ What Generative Fill Can Do</div><ul>
+<li>Remove an unwanted person or object from a photo with one brush stroke</li>
+<li>Change a plain background to any environment you describe</li>
+<li>Add elements that weren't there — "add mountains in the background"</li>
+<li>Change clothing colours or styles on a person in the photo</li>
+<li>Extend an image beyond its original borders (called outpainting)</li>
+<li>Fix overexposed or awkward areas of a photo</li></ul></div>
+<h5>Generative Expand — extending the frame</h5>
+<p>Select a photo, drag the canvas wider than the image, and Firefly generates what would logically exist outside the frame — sky continuing above, buildings extending sideways, floor appearing below. Remarkably convincing for landscapes and architecture. Turns a portrait crop into a landscape without losing the original.</p>
+<h5>Why Firefly specifically for commercial work</h5>
+<p>Every image generated by Firefly includes invisible metadata marking it as AI-generated — part of a movement toward <span class="key-term">content provenance</span>, making it traceable whether content is real or AI-generated. And because Firefly trained on licensed content only, commercial use is clear and safe in a way that tools trained on scraped internet content cannot guarantee.</p>
+<div class="quiz" id="q-l6_4"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You have a great photo but there's a wheelie bin in the background ruining it. Using Adobe Firefly, what's the best approach?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_4-1')">Use text-to-image to create a completely new photo without the bin</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l6_4-1')">Use Generative Fill — paint over the bin area with the selection brush, leave the description field empty or describe what should replace it, and Firefly removes it and fills the background intelligently</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_4-1')">Use Generative Expand to extend the image so the bin moves out of frame</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_4-1')">Firefly can only generate new images — it cannot edit existing photos</button>
+</div><div class="quiz-feedback" id="fb-l6_4-1"></div></div></div>
+<button class="complete-btn" id="btn-l6_4" onclick="markDone('l6_4','m6',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l6_5">
+<div class="lesson-head" onclick="toggleLesson('l6_5')">
+  <div class="lesson-num" id="num-l6_5">5</div>
+  <div class="lesson-title-wrap"><h3>AI for Social Media Graphics — The Full Creative Workflow</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>From blank canvas to a week of content</h4>
+<p>Here is a complete end-to-end workflow for creating an entire social media content batch using AI tools working together.</p>
+<h5>Step 1 — Content strategy with ChatGPT</h5>
+<p>Before designing anything, use ChatGPT with RTFF to generate a 10-post content calendar with themes, messages, and angles. This becomes your design brief.</p>
+<h5>Step 2 — Visual concepts with AI image generation</h5>
+<p>For each post type, generate visual concepts using Canva Magic Media, Adobe Firefly, or DALL-E. Generate 3–4 variations per concept and select the strongest. Download or import directly into Canva.</p>
+<h5>Step 3 — Design in Canva</h5>
+<p>Import your AI-generated image into a Canva template matching your brand kit. Add headline text. Use Magic Write for caption options if needed. Your brand kit colours and fonts apply automatically. Use Magic Resize for all format variations from one design.</p>
+<h5>Step 4 — Captions and hashtags</h5>
+<div class="prompt-box"><span class="label">CAPTION GENERATION PROMPT</span>
+<span class="role">You are a social media manager for a Gen Z brand called [name]</span> with a bold, authentic personality.
+<br><span class="task">Write 3 caption options for an Instagram post featuring [describe the image].</span>
+<br><span class="fmt">Numbered list, each under 150 characters, followed by 10 relevant hashtags.</span>
+<br><span class="tone">Confident, culturally aware, never cringe — speaks to 16–24 year olds as a peer.</span></div>
+<h5>Step 5 — Batch and schedule</h5>
+<p>Once your content batch is ready, use Buffer (free), Later, or Meta Business Suite to schedule posts in advance. Do this once a week and your social media essentially runs itself.</p>
+<div class="activity"><h4>🎨 Module 6 Activity — Design Your Brand</h4><p>You're launching a personal brand, YouTube channel, or small business. Using the workflow above, create: (1) a logo using Ideogram, (2) a colour palette and font pairing, (3) one Instagram post design in Canva, (4) a caption using ChatGPT. Present your brand — 2 minutes, show what you made and explain the creative decisions you made along the way.</p></div>
+<div class="quiz" id="q-l6_5"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>What is the biggest practical advantage of setting up a Brand Kit in Canva?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_5-1')">It automatically publishes your designs to social media on a schedule</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_5-1')">It prevents other designers from using a similar colour palette</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l6_5-1')">Every new design you create automatically applies your saved brand colours, fonts, and logo — ensuring visual consistency across all content without manually selecting them each time</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l6_5-1')">It unlocks premium Canva features on the free plan</button>
+</div><div class="quiz-feedback" id="fb-l6_5-1"></div></div></div>
+<button class="complete-btn" id="btn-l6_5" onclick="markDone('l6_5','m6',5)">Mark Lesson Complete ✓</button>
+</div></div>
+</div><!-- end m6 -->
+<div class="section-break"><span>Module 7</span></div>
+<!-- MODULE 7 -->
+<div id="m7">
+<div class="module-header">
+  <div class="module-tag">📱 Module 7</div>
+  <h2>AI for Content Creation</h2>
+  <p>Whether you want to build a YouTube channel, grow on TikTok, start a blog, or create content you're genuinely proud of — AI can dramatically speed up your workflow. The key is using it as a creative partner, not a replacement for your voice.</p>
+  <div class="module-outcomes"><h4>By the end of this module you will be able to:</h4><ul>
+    <li>Write compelling video scripts with AI that still sound like you</li>
+    <li>Repurpose one idea into many formats efficiently</li>
+    <li>Use CapCut and Opus Clip for AI-powered video editing</li>
+    <li>Find your content niche using AI-assisted research</li>
+    <li>Maintain your authentic voice while using AI assistance</li>
+  </ul></div>
+</div>
+<div class="module-progress"><div class="mp-bar"><div class="mp-fill" id="fill-m7" style="width:0%"></div></div><span class="mp-text" id="ptext-m7">0 of 5 lessons done</span></div>
+
+<div class="lesson" id="l7_1">
+<div class="lesson-head" onclick="toggleLesson('l7_1')">
+  <div class="lesson-num" id="num-l7_1">1</div>
+  <div class="lesson-title-wrap"><h3>Scriptwriting with AI — Hooks, Structure, and Keeping Your Voice</h3><span>11 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>The three-second problem</h4>
+<p>On TikTok you have approximately 3 seconds to stop someone from scrolling. On YouTube you have about 30. Everything in your content depends on nailing that opening. AI can help you generate and test dozens of hook options in minutes — then you pick and refine the best one.</p>
+<h5>The anatomy of a great video script</h5>
+<ol>
+  <li><strong>The Hook (0–3 sec):</strong> A bold statement, surprising question, or relatable observation that makes stopping feel worth it</li>
+  <li><strong>The Promise (3–10 sec):</strong> What will they know or be able to do at the end? Why should they stay?</li>
+  <li><strong>The Body:</strong> Deliver on the promise. Use "first... second... third..." for educational content; story arc (setup → conflict → resolution) for storytelling</li>
+  <li><strong>The Payoff:</strong> A satisfying conclusion that delivers exactly what you promised</li>
+  <li><strong>The CTA:</strong> What do you want them to do next — follow, comment, share, watch another video?</li>
+</ol>
+<h5>Using AI to generate hooks</h5>
+<div class="prompt-box"><span class="label">HOOK GENERATION PROMPT</span>
+<span class="role">You are a viral short-form video strategist</span> who creates educational content for teenagers.
+<br><span class="task">Give me 10 different opening hooks (max 15 words each) for a TikTok about why teenagers should learn prompt engineering.</span>
+<br><span class="fmt">Number each. Note in brackets which type it is: [Question], [Bold Claim], [Statistic], [Relatable], [Controversial].</span>
+<br><span class="tone">Sounds like a real 20-something who uses AI — not a teacher giving a lecture. No cringe.</span></div>
+<h5>The voice problem — and how to fix it</h5>
+<p>AI scripts tend to sound the same: slightly polished, slightly generic, lacking your specific references, your humour, and your particular way of saying things. Your audience will feel it even if they can't say why. The fix is simple: use AI for structure and ideas, then rewrite in your own voice.</p>
+<ol><li>Get the AI draft</li>
+<li>Read it out loud — note every phrase that doesn't sound like you</li>
+<li>Swap in your own expressions, references, and examples</li>
+<li>Add one personal story, opinion, or detail that only you could have said</li>
+<li>Read it out loud again — it should now sound like a real conversation</li></ol>
+<div class="callout callout-teal"><strong>💡 Train AI to sound like you:</strong> Paste 3–5 examples of your own existing captions or scripts into ChatGPT and say: "This is my voice and style. Now write a script on [topic] that sounds exactly like this, not like generic AI writing." It won't be perfect — but it will be noticeably closer.</div>
+<div class="quiz" id="q-l7_1"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You get an AI-generated TikTok script that's well-structured but sounds generic. What's the most important thing to do before filming?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_1-1')">Add better music in the edit to compensate for the generic script</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_1-1')">Use more hashtags in the caption to reach a wider audience</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l7_1-1')">Rewrite it in your own voice — swap generic phrases for your specific language, add a personal example or opinion only you could have, and read it aloud until it sounds like a real conversation rather than polished content</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_1-1')">Replace the hook with something more dramatic and post it as-is</button>
+</div><div class="quiz-feedback" id="fb-l7_1-1"></div></div></div>
+<button class="complete-btn" id="btn-l7_1" onclick="markDone('l7_1','m7',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l7_2">
+<div class="lesson-head" onclick="toggleLesson('l7_2')">
+  <div class="lesson-num" id="num-l7_2">2</div>
+  <div class="lesson-title-wrap"><h3>Content Repurposing — One Idea, Many Formats</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>The most efficient creators don't create more — they repurpose smarter</h4>
+<p>The biggest mistake new creators make is treating every piece of content as a fresh creation. Professionals know that one idea — one video, one interview, one article — can become dozens of pieces across platforms. AI makes this dramatically faster.</p>
+<h5>The content repurposing pyramid</h5>
+<ol>
+  <li><strong>Pillar:</strong> One 10–15 min YouTube video or long article on a meaty topic</li>
+  <li><strong>Medium clips:</strong> 3–5 highlights from that video (2–3 mins each)</li>
+  <li><strong>Short-form:</strong> 5–10 TikTok/Reels/Shorts from the key moments (30–60 sec)</li>
+  <li><strong>Text content:</strong> Twitter/X thread, Instagram carousel, LinkedIn post</li>
+  <li><strong>Micro-content:</strong> Quote graphics, single-stat posts, poll questions</li>
+</ol>
+<h5>The AI repurposing workflow — step by step</h5>
+<p><strong>1.</strong> Upload your video to Descript or use YouTube's auto-captions, then copy the transcript.</p>
+<p><strong>2.</strong> Paste the transcript into ChatGPT and prompt:</p>
+<div class="prompt-box">Here is the transcript of my 12-minute YouTube video: [paste transcript]
+<br><br>Please generate the following from this content:
+<br>1. A Twitter/X thread — 8 tweets, max 280 characters each
+<br>2. Three Instagram carousel slide texts — headline + 3 bullet points each
+<br>3. Five TikTok hook options based on the most interesting moments (max 15 words each)
+<br>4. A LinkedIn post — professional tone, 150 words
+<br>5. Five poll question options for Instagram Stories</div>
+<p><strong>3.</strong> Use Opus Clip to automatically clip the 5 best short-form moments from the video with captions.</p>
+<p><strong>4.</strong> Design graphics in Canva using the text content ChatGPT generated.</p>
+<p>From one recording session, you have created content for multiple platforms across an entire week.</p>
+<div class="quiz" id="q-l7_2"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>What is the core principle behind the content repurposing pyramid?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_2-1')">Create short content first and compile it into longer pieces later</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l7_2-1')">Start with one substantial long-form piece and break it into progressively shorter, platform-specific formats — maximising the value of a single idea across multiple channels</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_2-1')">Post identical content across every platform simultaneously</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_2-1')">Create more content rather than repurposing existing ideas</button>
+</div><div class="quiz-feedback" id="fb-l7_2-1"></div></div></div>
+<button class="complete-btn" id="btn-l7_2" onclick="markDone('l7_2','m7',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l7_3">
+<div class="lesson-head" onclick="toggleLesson('l7_3')">
+  <div class="lesson-num" id="num-l7_3">3</div>
+  <div class="lesson-title-wrap"><h3>CapCut AI and Opus Clip — Video Editing Without the Pain</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>The tools that changed amateur video</h4>
+<p>Video editing used to have a steep learning curve, expensive software, and hours of manual work as entry requirements. AI has compressed all of that. Here's what's genuinely possible now with free tools.</p>
+<h5>CapCut AI — feature by feature</h5>
+<p><strong>Auto Captions:</strong> Upload any video and CapCut transcribes and adds animated captions automatically. Accuracy is high for clear speech. Edit any errors manually. Captions alone dramatically increase watch time on platforms where people scroll with sound off — this feature saves hours.</p>
+<p><strong>Auto Cut to Beat:</strong> Import clips and music and CapCut automatically cuts between clips on the beat. Surprisingly professional results for music-driven content without any manual editing.</p>
+<p><strong>Background Removal:</strong> Remove video background in one click — no green screen needed. Quality varies with complex backgrounds but works well for solid-colour backgrounds and controlled environments.</p>
+<p><strong>AI Script to Video:</strong> Type a script and CapCut generates a video with AI visuals or stock footage, your text as subtitles, and background music. Quality is improving rapidly — useful for explainer content or any video where you don't want to appear on camera.</p>
+<p><strong>AI Avatars:</strong> Select an AI presenter to deliver your script. Useful for educational content or product explanations. Transparency note: if you post this as a human-delivered video without disclosure, that is deceptive. Be honest when using AI avatars.</p>
+<h5>Opus Clip — automated highlight clipping</h5>
+<p>Built for one purpose: take a long video and automatically identify the most engaging moments, clip them, add captions, and reformat for vertical short-form video. It analyses topics, speaker energy, key points, and sentence completeness. Results aren't always perfect — sometimes the AI misses context or cuts awkwardly. But as a first pass giving you 5–10 usable clips from a long video in minutes, it's extraordinary.</p>
+<div class="callout callout-sky"><strong>💡 Best workflow:</strong> Use Opus Clip for the automated first-pass clips. Then bring the best ones into CapCut for finishing — better captions, music, colour grading, and your brand elements. Use each tool for what it does best.</div>
+<div class="quiz" id="q-l7_3"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You recorded a 45-minute interview. What's the most efficient AI-assisted workflow to create shareable short-form content?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_3-1')">Watch the whole interview manually and cut clips yourself in a basic editor</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_3-1')">Upload to CapCut and use Auto Cut to Beat</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l7_3-1')">Upload to Opus Clip first — it identifies the most engaging moments with captions. Then bring the best clips into CapCut for finishing touches and branding.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_3-1')">Use ChatGPT to write text summaries and post those as text content instead</button>
+</div><div class="quiz-feedback" id="fb-l7_3-1"></div></div></div>
+<button class="complete-btn" id="btn-l7_3" onclick="markDone('l7_3','m7',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l7_4">
+<div class="lesson-head" onclick="toggleLesson('l7_4')">
+  <div class="lesson-num" id="num-l7_4">4</div>
+  <div class="lesson-title-wrap"><h3>Finding Your Content Niche with AI Research</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>The most common creator mistake — going too broad</h4>
+<p>Trying to create content for "everyone" is how you reach no one. The most successful creators — especially when starting out — are specific. They know exactly who they're talking to and what unique value they offer. AI can help you find that specificity strategically rather than by guessing.</p>
+<h5>The niche discovery process with AI</h5>
+<p><strong>Step 1 — Map the intersection of your interests:</strong></p>
+<div class="prompt-box">I'm 16 and genuinely interested in: [list 3–5 real interests]. I have experience or knowledge in: [list what you actually know about]. I want to create content for other teenagers. Help me identify 5 specific content niche ideas at the intersection of these interests, with an underserved audience.</div>
+<p><strong>Step 2 — Research gaps with Perplexity:</strong> Ask "What questions are teenagers asking about [potential niche] that existing content doesn't answer well?" This surfaces genuine demand.</p>
+<p><strong>Step 3 — Competitor analysis:</strong> Ask ChatGPT "What topics does [channel name] cover? What do they do well? What gaps exist in their content that I could fill?"</p>
+<p><strong>Step 4 — Test before committing:</strong> Make 3–5 pieces on the topic and measure the organic response. Real data beats planning every time.</p>
+<h5>The niche formula that works</h5>
+<p>[Specific audience] + [Specific topic] + [Your unique angle] = Viable niche</p>
+<div class="example"><div class="example-label">📱 The Formula in Practice</div>
+<p><strong>Too broad:</strong> "Tech videos for young people"</p>
+<p><strong>Better:</strong> "AI tools for teenagers who want to start a business before finishing school"</p>
+<p><strong>Strong:</strong> "A 16-year-old from Glasgow building a real AI business from scratch with no money — documenting every step, including failures, honestly"</p></div>
+<div class="quiz" id="q-l7_4"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Why is a specific niche especially important when you're starting out as a creator?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_4-1')">Because platforms only recommend content filed under specific categories</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l7_4-1')">Because a specific niche means your content is highly relevant to an audience who will follow strongly, rather than mildly interesting to a large vague audience who won't. Algorithms also reward consistent topical focus with wider distribution.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_4-1')">Because brand deals are only available to niche creators</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_4-1')">Because broad content requires more production time</button>
+</div><div class="quiz-feedback" id="fb-l7_4-1"></div></div></div>
+<button class="complete-btn" id="btn-l7_4" onclick="markDone('l7_4','m7',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l7_5">
+<div class="lesson-head" onclick="toggleLesson('l7_5')">
+  <div class="lesson-num" id="num-l7_5">5</div>
+  <div class="lesson-title-wrap"><h3>Staying Authentic — Your Voice + AI's Help</h3><span>8 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>AI should amplify you, not replace you</h4>
+<p>The creators who use AI most effectively use it to remove tedious parts of content creation — research, formatting, transcription, scheduling — while keeping the human parts entirely human. Your opinions. Your stories. Your sense of humour. Your personality. That's what people actually follow.</p>
+<h5>What to always keep human</h5>
+<ul><li>Your personal stories and lived experiences</li>
+<li>Your genuine opinions on topics you care about</li>
+<li>Your specific cultural references, phrases, and humour</li>
+<li>Your mistakes, vulnerability, and unfiltered reactions</li>
+<li>The creative direction and aesthetic choices</li>
+<li>The decisions about what to create and why</li></ul>
+<h5>What AI genuinely helps with in content</h5>
+<ul><li>First drafts you then rewrite in your own voice</li>
+<li>Research so you can form an informed opinion faster</li>
+<li>Formatting and structuring ideas you already have</li>
+<li>Generating title and hook options to choose from</li>
+<li>Transcription, captioning, and editing efficiency</li>
+<li>Repurposing existing content across platforms</li></ul>
+<h5>The authenticity test</h5>
+<p>Before posting anything AI-assisted, ask: "Does this sound like me? Would my audience know I wrote this? Does it include something only I could have said?" If yes — post it. If not — rewrite until it does.</p>
+<div class="activity"><h4>📱 Module 7 Activity — 60-Second Content Plan</h4><p>Pick one topic you genuinely know and care about. (1) Use ChatGPT with RTFF to generate 5 video ideas and 10 hook options. (2) Pick the best hook and rewrite it in your own voice. (3) Record a 60-second selfie video using that hook and delivering your real opinion — no full script, just you. (4) Reflect: did the AI-generated hook help or get in the way of your natural style?</p></div>
+<div class="quiz" id="q-l7_5"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Creator A lets AI write everything and posts it unchanged. Creator B uses AI for research, structure, and first drafts, then rewrites everything in their own voice. Which builds a stronger loyal audience over time?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_5-1')">Creator A — they post more frequently which platforms reward</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l7_5-1')">Creator B — audiences follow people, not content. Creator B's authentic voice builds a real connection; Creator A's generic AI content is interchangeable with thousands of other channels using the exact same prompts.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_5-1')">Neither — both use AI so both will have identical results</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l7_5-1')">Creator A short-term, Creator B eventually — it evens out over time</button>
+</div><div class="quiz-feedback" id="fb-l7_5-1"></div></div></div>
+<button class="complete-btn" id="btn-l7_5" onclick="markDone('l7_5','m7',5)">Mark Lesson Complete ✓</button>
+</div></div>
+</div><!-- end m7 -->
+<div class="section-break"><span>Module 8</span></div>
+<!-- MODULE 8 -->
+<div id="m8">
+<div class="module-header">
+  <div class="module-tag">🚀 Module 8</div>
+  <h2>AI &amp; Your Future</h2>
+  <p>This is the module that matters most long-term. AI is reshaping the economy, education, and careers faster than most adults realise. Understanding what's coming — and positioning yourself for it now — gives you an extraordinary advantage. Let's talk about it honestly.</p>
+  <div class="module-outcomes"><h4>By the end of this module you will be able to:</h4><ul>
+    <li>Understand which jobs are most and least at risk from AI</li>
+    <li>Identify the specific AI skills employers are prioritising now</li>
+    <li>Explore realistic teen business ideas powered by AI</li>
+    <li>Use AI to study smarter for exams and school</li>
+    <li>Build a portfolio that demonstrates real AI skills</li>
+  </ul></div>
+</div>
+<div class="module-progress"><div class="mp-bar"><div class="mp-fill" id="fill-m8" style="width:0%"></div></div><span class="mp-text" id="ptext-m8">0 of 5 lessons done</span></div>
+
+<div class="lesson" id="l8_1">
+<div class="lesson-head" onclick="toggleLesson('l8_1')">
+  <div class="lesson-num" id="num-l8_1">1</div>
+  <div class="lesson-title-wrap"><h3>Which Jobs AI Will Change — An Honest Look</h3><span>11 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Let's not pretend this isn't a real thing</h4>
+<p>Some people say "AI won't take jobs, it'll just change them." Others say "AI will eliminate half of all jobs." The honest answer is more nuanced — and more interesting — than either extreme.</p>
+<h5>What AI is genuinely good at automating</h5>
+<ul><li><strong>Repetitive and predictable tasks</strong> — processing forms, data entry, generating standard reports</li>
+<li><strong>Pattern matching at scale</strong> — reading thousands of documents faster than any human</li>
+<li><strong>Generating first drafts</strong> — of text, code, images from specifications</li>
+<li><strong>Predictions from data</strong> — fraud detection, demand forecasting, content recommendations</li></ul>
+<h5>Jobs most affected — being honest</h5>
+<ul><li>Data entry and basic administrative processing</li>
+<li>Some customer service and call centre work</li>
+<li>Basic legal research and document review</li>
+<li>Routine financial analysis and report generation</li>
+<li>Basic graphic design and stock photography</li>
+<li>Some journalism — particularly financial and sports reporting from data</li>
+<li>Junior coding roles for routine, repetitive code</li></ul>
+<h5>Jobs that are growing because of AI</h5>
+<ul><li><strong>AI prompt engineers</strong> — specialists who get the best outputs from AI systems (salary: £40–80k+)</li>
+<li><strong>AI trainers and evaluators</strong> — humans who improve AI output quality</li>
+<li><strong>AI ethicists and policy advisors</strong> — governing responsible deployment</li>
+<li><strong>AI implementation consultants</strong> — helping businesses integrate AI tools</li>
+<li><strong>AI educators and trainers</strong> — teaching others to use AI effectively</li>
+<li><strong>Data scientists and ML engineers</strong> — building the underlying systems</li></ul>
+<h5>Jobs most resistant to AI automation</h5>
+<ul><li>Complex physical tasks in unpredictable environments (plumbing, surgery, physiotherapy)</li>
+<li>Deep empathy and emotional support (counselling, social work, nursing)</li>
+<li>Creative direction and original conceptual thinking</li>
+<li>Complex ethical judgement in novel situations</li>
+<li>Building long-term trust-based human relationships</li></ul>
+<div class="callout callout-teal"><strong>The real insight:</strong> The safest career strategy isn't to find a job AI can't do. It's to become someone who uses AI better than anyone else in your field. The most employable person in almost any industry in five years won't be the one who avoided AI — it'll be the one who mastered it.</div>
+<div class="quiz" id="q-l8_1"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You want to pursue a career in law. Your parents worry AI will make lawyers redundant. What's the most accurate response to their concern?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_1-1')">They're right — AI is already replacing lawyers so it's not a viable career</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_1-1')">They're completely wrong — law is entirely safe from AI automation</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l8_1-1')">It's nuanced — some legal tasks (document review, basic research) are being automated, but complex judgement, advocacy, ethical reasoning, client relationships, and courtroom work remain very human. A lawyer who uses AI tools effectively will be more valuable, not less.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_1-1')">Only corporate law is safe — criminal law will be automated first</button>
+</div><div class="quiz-feedback" id="fb-l8_1-1"></div></div></div>
+<button class="complete-btn" id="btn-l8_1" onclick="markDone('l8_1','m8',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l8_2">
+<div class="lesson-head" onclick="toggleLesson('l8_2')">
+  <div class="lesson-num" id="num-l8_2">2</div>
+  <div class="lesson-title-wrap"><h3>AI Skills Employers Are Actually Paying For</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>The skills gap is real — and it's an opportunity</h4>
+<p>Most adults in the workforce today don't use AI effectively. They use it occasionally with basic prompts and get mediocre results. The gap between casual AI users and genuinely skilled ones is enormous — and employers are starting to pay for that gap.</p>
+<h5>Skills that are genuinely valued right now</h5>
+<p><strong>1. Prompt Engineering</strong> — Being able to consistently extract high-quality, useful outputs from AI tools. Roles specifically titled "Prompt Engineer" pay £40–90k. More importantly, this skill improves performance across virtually any role.</p>
+<p><strong>2. AI Tool Proficiency</strong> — Knowing the right tool for each task, setting up AI workflows, and demonstrating real outcomes. Which specific tools you know matters less than your ability to pick up new ones quickly and produce results.</p>
+<p><strong>3. Critical AI Evaluation</strong> — Knowing when and how to verify AI outputs. Understanding limitations, bias, and hallucination. Being the person who catches AI errors before they cause problems. Undervalued and increasingly important.</p>
+<p><strong>4. AI-Augmented Creativity</strong> — Using AI as part of a creative workflow to produce better, faster results in design, writing, marketing, or product development. Amplifying creativity, not replacing it.</p>
+<p><strong>5. Data Literacy</strong> — Reading graphs, understanding statistics, knowing when numbers are meaningful — the foundation for understanding and communicating about AI outputs to non-technical colleagues.</p>
+<h5>How to demonstrate these skills before you have a job</h5>
+<ul><li>Build a portfolio project using AI tools — a website, video series, business concept with AI-generated assets</li>
+<li>Document your AI workflow publicly — "here's how I used AI to do X" performs well and demonstrates real competence</li>
+<li>Volunteer to help a local business implement an AI tool and document the results</li>
+<li>Complete free certifications: Google AI Essentials, Microsoft AI Fundamentals, Coursera AI courses</li>
+<li>Build something real: even a simple tool or automated workflow demonstrates more than any certificate</li></ul>
+<div class="quiz" id="q-l8_2"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Which best demonstrates AI competence to a potential employer or university admissions team?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_2-1')">Writing "familiar with ChatGPT" on your CV</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_2-1')">Having completed this course</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l8_2-1')">A portfolio project — a real thing you built, created, or improved using AI tools, documented with your process and measurable results. Showing a tangible outcome is far more convincing than claiming a skill.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_2-1')">Being able to explain technically how LLMs work</button>
+</div><div class="quiz-feedback" id="fb-l8_2-1"></div></div></div>
+<button class="complete-btn" id="btn-l8_2" onclick="markDone('l8_2','m8',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l8_3">
+<div class="lesson-head" onclick="toggleLesson('l8_3')">
+  <div class="lesson-num" id="num-l8_3">3</div>
+  <div class="lesson-title-wrap"><h3>Teen Business Ideas Powered by AI</h3><span>10 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>You don't need to wait until you're older</h4>
+<p>AI has genuinely lowered the barrier to starting a business. Things that used to require expensive freelancers or years of training can now be done by a motivated teenager with a laptop and the right tools. Here are concrete ideas with realistic income paths.</p>
+<h5>1. Social Media Management for Local Businesses</h5>
+<p>Most small local businesses — restaurants, hair salons, barbers, boutiques — have poor social media or none at all. They know they need it but don't have time or skills. You offer: content strategy, graphic creation (Canva AI), caption writing (ChatGPT), and scheduling — all doable with AI in a few hours per week.</p>
+<p><strong>Realistic pricing:</strong> £150–300/month per client. Three clients = £450–900/month.<br><strong>How to start:</strong> Offer one local business you know a free month in exchange for a testimonial. Document the results. Use that as your portfolio for the next paying client.</p>
+<h5>2. AI Educator and Digital Products</h5>
+<p>Teaching others to use AI tools is genuinely in high demand — especially from older adults and small business owners who are overwhelmed by the pace of change. Create PDF guides, video tutorials, or short workshops.</p>
+<p><strong>Products you could create:</strong> "ChatGPT for Small Business Owners" guide, AI tools tutorial series, local workshops for business owners.<br><strong>Sell via:</strong> Gumroad, Beacons, Etsy Digital Downloads, or direct local workshops.</p>
+<h5>3. AI-Assisted Graphic Design and Digital Products</h5>
+<p>Sell AI-generated or AI-assisted digital products: Etsy printables (planners, wall art, invitations), social media template packs, logo concepts, or AI-assisted illustrated portraits.</p>
+<p><strong>Realistic earnings:</strong> Etsy printables can generate £50–500/month passive income once established, depending on niche and volume of listings.</p>
+<h5>4. AI Study Resource Creation</h5>
+<p>Create and sell revision resources for specific exams — flashcard packs, study guides, practice question banks for the subjects you're actually studying. Sell via Etsy, Gumroad, or directly to classmates through social media.</p>
+<h5>5. No-Code App Building</h5>
+<p>Using Lovable.dev, Bolt.new, or Bubble, build simple web apps for small businesses — chatbots, booking systems, landing pages, or internal tools. Charge for the build and potentially monthly maintenance.</p>
+<div class="callout callout-lime"><strong>✅ Legal note for UK teens:</strong> You can earn up to £12,570/year before income tax applies (2024/25 personal allowance). Keep records of all income. If you earn more, register as self-employed with HMRC. Involve your parent or guardian in this process — they need to be part of it.</div>
+<div class="quiz" id="q-l8_3"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>You want to start offering social media management to local businesses. What is the most strategic first step?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_3-1')">Build a professional website and pricing page before doing anything else</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_3-1')">Cold contact 20 local businesses immediately with a pitch</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l8_3-1')">Offer to manage one local business you already have a connection with, for free for one month, in exchange for honest feedback and a written testimonial. Use those results as a portfolio case study for your first paying client.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_3-1')">Complete a social media management qualification before approaching anyone</button>
+</div><div class="quiz-feedback" id="fb-l8_3-1"></div></div></div>
+<button class="complete-btn" id="btn-l8_3" onclick="markDone('l8_3','m8',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l8_4">
+<div class="lesson-head" onclick="toggleLesson('l8_4')">
+  <div class="lesson-num" id="num-l8_4">4</div>
+  <div class="lesson-title-wrap"><h3>AI for Study and Revision — Study Smarter</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Using AI to genuinely improve your results</h4>
+<p>AI is an extraordinary study tool when used correctly. The key is using it to deepen understanding and practise actively — not to passively receive information you won't remember.</p>
+<h5>NotebookLM for subject revision</h5>
+<p>Upload your class notes, textbook chapters, and past papers. Then use it as an interactive tutor specifically about your own materials:</p>
+<ul><li>"Quiz me on the key concepts from these notes"</li>
+<li>"What are the most likely exam questions on this topic based on this syllabus?"</li>
+<li>"Explain the connection between [concept A] and [concept B] in my notes"</li>
+<li>"Generate a mind map of all the key themes across these documents"</li>
+<li>"Create a one-page summary of everything in these three documents"</li></ul>
+<h5>ChatGPT as a personal tutor</h5>
+<div class="prompt-box"><span class="label">EFFECTIVE STUDY PROMPT</span>
+<span class="role">You are a patient and encouraging GCSE [subject] tutor</span> working with a student who finds [topic] difficult.
+<br><span class="task">I am going to answer a practice question and I want detailed feedback — not just the right answer, but an explanation of WHY I was wrong and what I need to understand to get full marks.</span>
+<br><span class="fmt">After my answer give: (1) mark out of [x], (2) what I got right, (3) what I missed and why it matters, (4) the ideal answer structure.</span>
+<br><span class="tone">Honest and encouraging — do not tell me I did well if I didn't.</span></div>
+<h5>Active recall — the most effective revision technique</h5>
+<p><strong>Active recall</strong> — testing yourself rather than re-reading — is the single most evidence-backed revision method. Use AI to generate practice questions, then close the document and answer from memory before checking. The struggle of retrieval is what builds long-term memory. Don't shortcut it.</p>
+<h5>The Feynman Technique with AI</h5>
+<p>Explain a concept in simple terms as if to a child. Wherever you struggle to explain it simply, that's where your understanding has a gap. Do this interactively with AI:</p>
+<div class="prompt-box">I am going to explain [concept] as if to a 10-year-old. After I finish, tell me: (1) what I got right, (2) where I over-simplified to the point of being wrong, (3) what important parts I missed entirely.</div>
+<div class="quiz" id="q-l8_4"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Check Your Understanding</h4></div>
+<div class="quiz-q"><p>Which AI study approach is most likely to help you actually remember material in an exam?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_4-1')">Ask ChatGPT to summarise the whole topic and read it the night before</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_4-1')">Use AI to generate perfect model notes and highlight the important parts</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l8_4-1')">Use AI to generate practice questions, attempt them from memory without looking at notes, then ask for detailed feedback on where your understanding is incomplete — active recall is the most evidence-backed revision method</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_4-1')">Ask AI to write model answers and copy them out repeatedly to memorise</button>
+</div><div class="quiz-feedback" id="fb-l8_4-1"></div></div></div>
+<button class="complete-btn" id="btn-l8_4" onclick="markDone('l8_4','m8',5)">Mark Lesson Complete ✓</button>
+</div></div>
+
+<div class="lesson" id="l8_5">
+<div class="lesson-head" onclick="toggleLesson('l8_5')">
+  <div class="lesson-num" id="num-l8_5">5</div>
+  <div class="lesson-title-wrap"><h3>Building Your AI Portfolio and Your 30-Day Challenge</h3><span>9 min read</span></div>
+  <span class="lesson-toggle">▼</span>
+</div>
+<div class="lesson-body">
+<h4>Evidence beats credentials</h4>
+<p>In AI, what you've built matters more than what certificates you hold. A portfolio of real projects — even small ones — demonstrates competence in a way no qualification fully replaces. Here's how to build yours starting now.</p>
+<h5>What goes in an AI portfolio</h5>
+<p>Each project should include: what you built, why you built it, which AI tools you used and how, the results or output, and what you learned. This can live on a Notion page, GitHub Pages site, or even a well-structured Instagram highlight — it doesn't need to be elaborate.</p>
+<h5>Portfolio project ideas from this course</h5>
+<ul><li>A brand identity created using Ideogram + Canva + AI palette tools — documented with your process and decisions</li>
+<li>A prompt engineering experiment — comparing weak vs strong prompts with side-by-side outputs</li>
+<li>A short video series you scripted with AI and filmed yourself</li>
+<li>A business idea with an AI-generated pitch deck and brand assets</li>
+<li>A study resource you built using NotebookLM for your own subject</li>
+<li>A social media content batch for a real or fictional business, with your AI workflow documented</li></ul>
+<h5>Your 30-Day AI Challenge</h5>
+<p>Keep building after this course ends. One focus per week for four weeks:</p>
+<ul><li><strong>Week 1 — Prompting:</strong> Write 5 RTFF prompts daily on different topics. Compare outputs. Note what works.</li>
+<li><strong>Week 2 — Creating:</strong> One piece of AI-assisted content per day — graphic, short video, written piece.</li>
+<li><strong>Week 3 — Building:</strong> Start one small project — an AI-assisted website, product, or tool.</li>
+<li><strong>Week 4 — Sharing:</strong> Document and share your work. Post about your AI journey, what you learned, what surprised you.</li></ul>
+<div class="activity"><h4>🚀 Module 8 Final Project — Your AI Pitch</h4><p>Design a mini business or project using at least 2 AI tools from this course. Create: (1) a 1-page pitch in Canva, and (2) a 90-second video explaining it. Cover: What problem does it solve? Who is it for? Which AI tools does it use and why? How would you start it this week with £0? Present it and ask for honest feedback from someone you trust.</p></div>
+<div class="reflection"><h4>💭 Course Reflection</h4><p>You have completed AI Unlocked. What is the most important thing you learned? What will you do differently in how you use AI? What question do you still have that this course didn't fully answer?</p><textarea placeholder="Write your final reflection here..."></textarea></div>
+<div class="quiz" id="q-l8_5"><div class="quiz-header"><span class="quiz-icon">🧠</span><h4>Final Knowledge Check</h4></div>
+<div class="quiz-q"><p>Someone asks "are you good at AI now?" after you complete this course. What's the most accurate and honest answer?</p>
+<div class="quiz-opts">
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_5-1')">Yes — you now know everything important about AI</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_5-1')">No — you need a computer science degree to really understand AI</button>
+  <button class="quiz-opt" onclick="ans(this,'correct','fb-l8_5-1')">You have a strong foundational understanding of how AI works, the skills to use key tools effectively and responsibly, and — most importantly — the framework to keep learning as AI continues to evolve rapidly. The real learning starts now.</button>
+  <button class="quiz-opt" onclick="ans(this,'wrong','fb-l8_5-1')">Maybe — it depends on how many quiz questions you got right</button>
+</div><div class="quiz-feedback" id="fb-l8_5-1"></div></div></div>
+<button class="complete-btn" id="btn-l8_5" onclick="markDone('l8_5','m8',5)">Mark Lesson Complete ✓</button>
+</div></div>
+</div><!-- end m8 -->
+</div><!-- end course-wrap -->
+</div><!-- end main -->
+
+<button id="top-btn" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+<script>
+// ── STATE ──────────────────────────────────────────────────────────────────
+const state = JSON.parse(localStorage.getItem('aiUnlocked_v2') || '{}');
+const TOTAL = 40;
+
+// ── INIT ───────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  Object.keys(state).forEach(id => { if (state[id]) applyDone(id); });
+  for (let m = 1; m <= 8; m++) updateModuleProgress('m'+m, 5);
+  updateTotals();
+});
+
+// ── PROGRESS BAR + TOP BTN ─────────────────────────────────────────────────
+window.addEventListener('scroll', () => {
+  const s = document.documentElement;
+  const pct = (s.scrollTop / (s.scrollHeight - s.clientHeight)) * 100;
+  document.getElementById('prog').style.width = pct + '%';
+  document.getElementById('top-btn').style.display = s.scrollTop > 500 ? 'block' : 'none';
+  // highlight active sidebar item
+  const ids = ['m1','m2','m3','m4','m5','m6','m7','m8'];
+  ids.forEach((id, i) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const sbItems = document.querySelectorAll('.sb-item');
+    if (rect.top <= 100 && rect.bottom >= 100) {
+      sbItems.forEach(s => s.classList.remove('active'));
+      sbItems[i] && sbItems[i].classList.add('active');
+    }
+  });
+});
+
+// ── SIDEBAR ────────────────────────────────────────────────────────────────
+function toggleSidebar() {
+  document.getElementById('sidebar').classList.toggle('open');
+  document.getElementById('main').classList.toggle('shifted');
+}
+function scrollToModule(id) {
+  document.getElementById(id).scrollIntoView({behavior:'smooth',block:'start'});
+  if (window.innerWidth < 900) {
+    document.getElementById('sidebar').classList.remove('open');
+    document.getElementById('main').classList.remove('shifted');
+  }
+}
+
+// ── LESSONS ────────────────────────────────────────────────────────────────
+function toggleLesson(id) {
+  const el = document.getElementById(id);
+  const isOpen = el.classList.contains('open');
+  // close all others in same module
+  const moduleEl = el.closest('[id^="m"]');
+  if (moduleEl) {
+    moduleEl.querySelectorAll('.lesson.open').forEach(l => {
+      if (l.id !== id) l.classList.remove('open');
+    });
+  }
+  el.classList.toggle('open', !isOpen);
+  if (!isOpen) {
+    setTimeout(() => el.scrollIntoView({behavior:'smooth', block:'nearest'}), 100);
+  }
+}
+
+// ── MARK DONE ──────────────────────────────────────────────────────────────
+function markDone(lessonId, moduleId, total) {
+  if (state[lessonId]) return;
+  state[lessonId] = true;
+  localStorage.setItem('aiUnlocked_v2', JSON.stringify(state));
+  applyDone(lessonId);
+  updateModuleProgress(moduleId, total);
+  updateTotals();
+  // celebrate
+  const btn = document.getElementById('btn-' + lessonId);
+  if (btn) {
+    btn.style.background = 'var(--lime)';
+    setTimeout(() => btn.style.background = '', 800);
+  }
+}
+
+function applyDone(id) {
+  const btn = document.getElementById('btn-' + id);
+  const num = document.getElementById('num-' + id);
+  if (btn) { btn.textContent = '✓ Lesson Complete'; btn.classList.add('done'); btn.disabled = true; }
+  if (num) num.classList.add('done');
+}
+
+function updateModuleProgress(moduleId, total) {
+  const mNum = moduleId.replace('m', '');
+  let done = 0;
+  for (let i = 1; i <= total; i++) {
+    if (state['l' + mNum + '_' + i]) done++;
+  }
+  const fill = document.getElementById('fill-' + moduleId);
+  const text = document.getElementById('ptext-' + moduleId);
+  if (fill) fill.style.width = (done / total * 100) + '%';
+  if (text) text.textContent = done + ' of ' + total + ' lessons done';
+  const sc = document.getElementById('sc' + mNum);
+  if (sc) sc.textContent = done === total ? '✓' : '';
+}
+
+function updateTotals() {
+  const totalDone = Object.values(state).filter(Boolean).length;
+  document.getElementById('prog-text').textContent = totalDone + ' / ' + TOTAL + ' lessons';
+}
+
+// ── QUIZ ───────────────────────────────────────────────────────────────────
+function ans(btn, result, feedbackId) {
+  const card = btn.closest('.quiz-q');
+  const opts = card.querySelectorAll('.quiz-opt');
+  opts.forEach(o => { o.disabled = true; });
+  btn.classList.add(result);
+  if (result === 'wrong') {
+    // highlight the correct option
+    opts.forEach(o => {
+      if (o.getAttribute('onclick') && o.getAttribute('onclick').includes("'correct'")) {
+        o.classList.add('correct');
+      }
+    });
+  }
+  const fb = document.getElementById(feedbackId);
+  if (fb) {
+    fb.textContent = result === 'correct'
+      ? '✅ Correct! Solid understanding.'
+      : '❌ Not quite — the correct answer is highlighted in green above. Re-read the lesson section if needed.';
+    fb.className = 'quiz-feedback show ' + (result === 'correct' ? 'good' : 'bad');
+  }
+}
+</script>
+</body>
+</html>
